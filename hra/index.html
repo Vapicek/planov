@@ -129,7 +129,7 @@ body {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistration().then(function (reg) {
     if (!reg) return;
-    var poslat = function (w) { if (w && navigator.serviceWorker.controller) w.postMessage('update'); };
+    var poslat = function (w) { if (w && navigator.serviceWorker.controller) w.postMessage('claim'); };
     if (reg.waiting) { poslat(reg.waiting); return; }
     reg.addEventListener('updatefound', function () {
       var nw = reg.installing;
