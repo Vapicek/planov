@@ -37,4 +37,12 @@
   <url><loc>https://planov.cz/sk/ochrana-udajov.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://planov.cz/en/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://planov.cz/de/datenschutz.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/podminky.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/sk/podmienky.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/en/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/de/nutzungsbedingungen.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/smazani-uctu.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/sk/zmazanie-uctu.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/en/delete-account.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://planov.cz/de/konto-loeschen.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
