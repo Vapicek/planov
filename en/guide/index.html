@@ -10,7 +10,11 @@
 <link rel="alternate" hreflang="sk" href="https://planov.cz/sk/navod/">
 <link rel="alternate" hreflang="en" href="https://planov.cz/en/guide/">
 <link rel="alternate" hreflang="de" href="https://planov.cz/de/anleitung/">
-<link rel="alternate" hreflang="x-default" href="https://planov.cz/navod/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/poradnik/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/guia/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/guide/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/guia/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/guide/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
 <meta property="og:type" content="article">
@@ -85,7 +89,7 @@
    "name": "Which languages is the game in?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Czech, Slovak, English and German. Switch the language with the flags on the login screen or in Settings."
+    "text": "Czech, Slovak, English, German, Polish, Spanish, French and Portuguese. Switch the language with the flags on the login screen or in Settings."
    }
   }
  ]
@@ -312,7 +316,8 @@ footer a:hover { color: var(--zlata); }
 .jazyky a:hover { opacity: 1; }
 .jazyky a.aktivni { opacity: 1; outline-color: var(--zlata); }
 .jazyky img { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-@media (max-width: 420px) { .jazyky img { width: 24px; height: 16px; } .jazyky { gap: 6px; } }
+@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
+@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
 .podstranka { padding: 96px 0 30px; }
 .zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
 .zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
@@ -384,6 +389,10 @@ footer a:hover { color: var(--zlata); }
       <a href="/sk/navod/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
       <a href="/en/guide/" hreflang="en" lang="en" class="aktivni" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
       <a href="/de/anleitung/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
+      <a href="/pl/poradnik/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
+      <a href="/es/guia/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
+      <a href="/fr/guide/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
+      <a href="/pt/guia/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
     </div>
   </nav>
 </header>
@@ -409,7 +418,7 @@ footer a:hover { color: var(--zlata); }
 <section id="vanoce"><h2>Christmas in Pláňov</h2><p>In December Pláňov turns into a Christmas village. From 1 to 24 December a new <b>advent calendar</b> window opens each day with a gift – on Christmas Eve a giant Christmas tree for the village square awaits. At the <b>Christmas market</b> you can buy a sleigh, a reindeer, a nativity scene, an ice rink and other decorations you won’t find anywhere else. And there are snowballs lying around town – collect them, it’s worth it.</p></section>
 <section id="stadion"><h2>Football stadium</h2><p>From level 10 you can build a football stadium and found <b>your own team</b> – pick a name and shirt colours and you get 11 players. Train them, play one league match a day against the computer and climb all the way to the top league. Once a day you can also play a friendly against a friend. Upgrade the stadium with stands, a new pitch, a dressing room and floodlights.</p></section>
 <section id="tipy"><h2>Tips and tricks</h2><ul><li>Play on your phone and PC – your village is saved in the cloud, just log in with the same account.</li><li>Add the game to your home screen (Safari: <b>Share → Add to Home Screen</b>, Chrome: <b>⋮ → Add to Home screen</b>). It then opens like an app.</li><li>Early on, build cheap houses that finish quickly – you’ll reach your first levels fast.</li><li>Collect money regularly. A house you don’t collect from won’t start earning again.</li><li>Keep an eye on the <a href="/en/news/">news</a> – every version adds new things.</li></ul></section>
-<section id="faq"><h2>FAQ</h2><details><summary>Is Pláňov free?</summary><p>Yes. Pláňov is completely free, with no ads and no in-game purchases.</p></details><details><summary>Do I need to download anything?</summary><p>No. The game runs right in the browser on your phone, tablet or computer. There’s also an Android app to download.</p></details><details><summary>Can I play Pláňov on an iPhone?</summary><p>Yes, in Safari. You can add it to your home screen via Share → Add to Home Screen and open it like an app.</p></details><details><summary>Is my progress saved?</summary><p>Yes. Your village is saved in the cloud to your account, so you can switch between phone and computer.</p></details><details><summary>Which languages is the game in?</summary><p>Czech, Slovak, English and German. Switch the language with the flags on the login screen or in Settings.</p></details></section>
+<section id="faq"><h2>FAQ</h2><details><summary>Is Pláňov free?</summary><p>Yes. Pláňov is completely free, with no ads and no in-game purchases.</p></details><details><summary>Do I need to download anything?</summary><p>No. The game runs right in the browser on your phone, tablet or computer. There’s also an Android app to download.</p></details><details><summary>Can I play Pláňov on an iPhone?</summary><p>Yes, in Safari. You can add it to your home screen via Share → Add to Home Screen and open it like an app.</p></details><details><summary>Is my progress saved?</summary><p>Yes. Your village is saved in the cloud to your account, so you can switch between phone and computer.</p></details><details><summary>Which languages is the game in?</summary><p>Czech, Slovak, English, German, Polish, Spanish, French and Portuguese. Switch the language with the flags on the login screen or in Settings.</p></details></section>
 </article>
 <section class="vyzva">
   <h2>Want to see it for yourself?</h2>

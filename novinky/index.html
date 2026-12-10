@@ -10,7 +10,11 @@
 <link rel="alternate" hreflang="sk" href="https://planov.cz/sk/novinky/">
 <link rel="alternate" hreflang="en" href="https://planov.cz/en/news/">
 <link rel="alternate" hreflang="de" href="https://planov.cz/de/neuigkeiten/">
-<link rel="alternate" hreflang="x-default" href="https://planov.cz/novinky/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/aktualnosci/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/noticias/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/actualites/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/novidades/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/news/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
 <meta property="og:type" content="article">
@@ -51,6 +55,16 @@
  "inLanguage": "cs",
  "url": "https://planov.cz/novinky/",
  "blogPost": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Verze 0.29: Pláňov mluví osmi jazyky",
+   "datePublished": "2026-12-11",
+   "author": {
+    "@type": "Person",
+    "name": "Aleš Jaroš"
+   },
+   "url": "https://planov.cz/novinky/#verze-0-29"
+  },
   {
    "@type": "BlogPosting",
    "headline": "Adventní kalendář je za dveřmi",
@@ -435,7 +449,8 @@ footer a:hover { color: var(--zlata); }
 .jazyky a:hover { opacity: 1; }
 .jazyky a.aktivni { opacity: 1; outline-color: var(--zlata); }
 .jazyky img { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-@media (max-width: 420px) { .jazyky img { width: 24px; height: 16px; } .jazyky { gap: 6px; } }
+@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
+@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
 .podstranka { padding: 96px 0 30px; }
 .zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
 .zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
@@ -507,6 +522,10 @@ footer a:hover { color: var(--zlata); }
       <a href="/sk/novinky/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
       <a href="/en/news/" hreflang="en" lang="en" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
       <a href="/de/neuigkeiten/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
+      <a href="/pl/aktualnosci/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
+      <a href="/es/noticias/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
+      <a href="/fr/actualites/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
+      <a href="/pt/novidades/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
     </div>
   </nav>
 </header>
@@ -520,6 +539,7 @@ footer a:hover { color: var(--zlata); }
   <a href="/novinky/" class="aktivni" aria-current="page">Novinky</a>
 </nav>
 <div class="hlava"><h1>Novinky v Pláňově</h1><p>Co je v Pláňově nového. S každou verzí hra roste – přibývají budovy, obyvatelé i vylepšení.</p></div><div class="clanek">
+<article class="zprava" id="verze-0-29"><h2>Verze 0.29: Pláňov mluví osmi jazyky</h2><div class="datum">Prosinec 2026</div><ul><li>Hra i web jsou nově také <b>polsky, španělsky, francouzsky a portugalsky (Brazílie)</b>.</li><li>Hra si jazyk vybere sama podle telefonu nebo prohlížeče – přepnout ho můžeš vlaječkami v Nastavení.</li><li>Nové vlajky v menu webu.</li></ul></article>
 <article class="zprava" id="advent-2026"><h2>Adventní kalendář je za dveřmi</h2><div class="datum">Od 1. prosince 2026</div><p>Od 1. prosince se v Pláňově každý den otevře jedno okénko adventního kalendáře. Čekají v něm vánoční stromky, sněhuláci, svařák, dárky a Coiny. Kdo vydrží až do Štědrého dne, dostane obří vánoční strom na náves.</p><p>Celý seznam vánočních předmětů najdeš v <a href="/encyklopedie/#vanoce">encyklopedii</a>.</p></article>
 <article class="zprava" id="verze-0-28"><h2>Verze 0.28: Termální lázně a zkušební hra</h2><div class="datum">Prosinec 2026</div><p>Nová monumentální stavba a další vylepšení.</p><ul><li><b>Termální lázně</b> (od úrovně 70) v nové záložce obchodu <b>Speciální</b>. Staví se ve 4 etapách po 4 dnech: geotermální vrt, lázeňská budova se saunou, venkovní termální bazén a luxusní wellness se zlatým pramenem. Hotové etapy zrychlují úkoly obyvatel až o 10 % a za dostavbu je odznak <b>Lázeňský magnát</b>.</li><li><b>Zkušební hra bez registrace</b> v prohlížeči – vyzkoušej Pláňov bez účtu.</li><li><b>Přechody pro chodce</b> si teď přidáváš a odebíráš sám klepnutím na silnici.</li><li>Zboží ze skladu jde vyhodit.</li><li>Okna se na úzké obrazovce (mobil na výšku) už neusekávají.</li><li>Opravy: každá budova má svou vlastní výrobu.</li></ul></article>
 <article class="zprava" id="verze-0-27"><h2>Verze 0.27: zatáčky, parkoviště a hasiči na zavolání</h2><div class="datum">Prosinec 2026</div><p>Vylepšení silnic a dopravy.</p><ul><li><b>Zatáčky jedním ťuknutím</b>: při stavění silnice v řadě modrá šipka do boku položí celou zatáčku. Semafory jsou jen na opravdových křižovatkách.</li><li>Silnice se posouvá po jednom políčku a jde stavět i přes cesty (vznikne přechod) a přes řeku (silniční most).</li><li>Vozidla se v křižovatce ani zatáčce neotáčejí.</li><li><b>Zastávka</b> se sama otočí čelem k silnici a jde postavit z kterékoli strany.</li><li><b>Parkoviště</b> je větší, auto stojí kolmo k silnici a kupuje se na parkovišti.</li><li>Když hoří, <b>klepni na hasičskou zbrojnici</b> a hasiči vyjedou.</li><li>Auta a autobusy se už nekreslí přes budovy, opravené obrázky nových domů a nádraží.</li></ul></article>

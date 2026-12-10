@@ -10,7 +10,11 @@
 <link rel="alternate" hreflang="sk" href="https://planov.cz/sk/novinky/">
 <link rel="alternate" hreflang="en" href="https://planov.cz/en/news/">
 <link rel="alternate" hreflang="de" href="https://planov.cz/de/neuigkeiten/">
-<link rel="alternate" hreflang="x-default" href="https://planov.cz/novinky/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/aktualnosci/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/noticias/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/actualites/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/novidades/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/news/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
 <meta property="og:type" content="article">
@@ -51,6 +55,16 @@
  "inLanguage": "de",
  "url": "https://planov.cz/de/neuigkeiten/",
  "blogPost": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Version 0.29: Pláňov spricht acht Sprachen",
+   "datePublished": "2026-12-11",
+   "author": {
+    "@type": "Person",
+    "name": "Aleš Jaroš"
+   },
+   "url": "https://planov.cz/de/neuigkeiten/#verze-0-29"
+  },
   {
    "@type": "BlogPosting",
    "headline": "Der Adventskalender steht vor der Tür",
@@ -435,7 +449,8 @@ footer a:hover { color: var(--zlata); }
 .jazyky a:hover { opacity: 1; }
 .jazyky a.aktivni { opacity: 1; outline-color: var(--zlata); }
 .jazyky img { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-@media (max-width: 420px) { .jazyky img { width: 24px; height: 16px; } .jazyky { gap: 6px; } }
+@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
+@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
 .podstranka { padding: 96px 0 30px; }
 .zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
 .zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
@@ -507,6 +522,10 @@ footer a:hover { color: var(--zlata); }
       <a href="/sk/novinky/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
       <a href="/en/news/" hreflang="en" lang="en" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
       <a href="/de/neuigkeiten/" hreflang="de" lang="de" class="aktivni" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
+      <a href="/pl/aktualnosci/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
+      <a href="/es/noticias/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
+      <a href="/fr/actualites/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
+      <a href="/pt/novidades/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
     </div>
   </nav>
 </header>
@@ -520,6 +539,7 @@ footer a:hover { color: var(--zlata); }
   <a href="/de/neuigkeiten/" class="aktivni" aria-current="page">Neuigkeiten</a>
 </nav>
 <div class="hlava"><h1>Neuigkeiten in Pláňov</h1><p>Was es in Pláňov Neues gibt. Mit jeder Version wächst das Spiel – neue Gebäude, Bewohner und Verbesserungen.</p></div><div class="clanek">
+<article class="zprava" id="verze-0-29"><h2>Version 0.29: Pláňov spricht acht Sprachen</h2><div class="datum">Dezember 2026</div><ul><li>Spiel und Website gibt es jetzt auch auf <b>Polnisch, Spanisch, Französisch und Portugiesisch (Brasilien)</b>.</li><li>Das Spiel wählt die Sprache nach deinem Handy oder Browser – umschalten kannst du sie mit den Flaggen in den Einstellungen.</li><li>Neue Flaggen im Menü der Website.</li></ul></article>
 <article class="zprava" id="advent-2026"><h2>Der Adventskalender steht vor der Tür</h2><div class="datum">Ab 1. Dezember 2026</div><p>Ab dem 1. Dezember öffnet sich in Pláňov jeden Tag ein Türchen des Adventskalenders. Darin warten Weihnachtsbäume, Schneemänner, Glühwein, Geschenke und Coins. Wer bis Heiligabend durchhält, bekommt einen riesigen Weihnachtsbaum für den Dorfplatz.</p><p>Alle Weihnachtssachen findest du im <a href="/de/lexikon/#vanoce">Lexikon</a>.</p></article>
 <article class="zprava" id="verze-0-28"><h2>Version 0.28: Thermalbad und Probespiel</h2><div class="datum">Dezember 2026</div><p>Ein neues Monumentalgebäude und weitere Verbesserungen.</p><ul><li><b>Thermalbad</b> (ab Stufe 70) im neuen Laden-Tab <b>Spezial</b>. Es wird in 4 Abschnitten zu je 4 Tagen gebaut: Geothermiebohrung, Kurhaus mit Sauna, Thermal-Außenbecken und Luxus-Wellness mit goldener Quelle. Fertige Abschnitte beschleunigen die Aufgaben der Bewohner um bis zu 10 %, für den Abschluss gibt es das Abzeichen <b>Bäder-Magnat</b>.</li><li><b>Probespiel ohne Registrierung</b> im Browser – teste Pláňov ohne Konto.</li><li><b>Zebrastreifen</b> fügst du jetzt selbst hinzu oder entfernst sie – tippe einfach auf die Straße.</li><li>Waren lassen sich aus dem Lager wegwerfen.</li><li>Fenster werden auf schmalen Bildschirmen (Handy hochkant) nicht mehr abgeschnitten.</li><li>Korrekturen: Jedes Gebäude hat seine eigene Produktion.</li></ul></article>
 <article class="zprava" id="verze-0-27"><h2>Version 0.27: Kurven, Parkplätze und Feuerwehr auf Abruf</h2><div class="datum">Dezember 2026</div><p>Verbesserungen bei Straßen und Verkehr.</p><ul><li><b>Kurven mit einem Tipp</b>: Beim Bauen einer Straße in Reihe legt der blaue Seitenpfeil eine ganze Kurve. Ampeln nur an echten Kreuzungen.</li><li>Straßen lassen sich um ein Feld verschieben und auch über Wege (Zebrastreifen) und über den Fluss (Straßenbrücke) bauen.</li><li>Fahrzeuge wenden nicht mehr in Kreuzungen oder Kurven.</li><li>Die <b>Haltestelle</b> dreht sich von selbst zur Straße und kann auf jeder Seite stehen.</li><li>Der <b>Parkplatz</b> ist größer, das Auto steht quer zur Straße und wird am Parkplatz gekauft.</li><li>Wenn es brennt, <b>tippe auf die Feuerwache</b> und die Feuerwehr rückt aus.</li><li>Autos und Busse werden nicht mehr über Gebäude gezeichnet; korrigierte Bilder der neuen Häuser und des Busbahnhofs.</li></ul></article>

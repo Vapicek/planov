@@ -10,7 +10,11 @@
 <link rel="alternate" hreflang="sk" href="https://planov.cz/sk/encyklopedia/">
 <link rel="alternate" hreflang="en" href="https://planov.cz/en/wiki/">
 <link rel="alternate" hreflang="de" href="https://planov.cz/de/lexikon/">
-<link rel="alternate" hreflang="x-default" href="https://planov.cz/encyklopedie/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/encyklopedia/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/enciclopedia/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/encyclopedie/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/enciclopedia/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/wiki/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
 <meta property="og:type" content="article">
@@ -279,7 +283,8 @@ footer a:hover { color: var(--zlata); }
 .jazyky a:hover { opacity: 1; }
 .jazyky a.aktivni { opacity: 1; outline-color: var(--zlata); }
 .jazyky img { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-@media (max-width: 420px) { .jazyky img { width: 24px; height: 16px; } .jazyky { gap: 6px; } }
+@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
+@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
 .podstranka { padding: 96px 0 30px; }
 .zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
 .zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
@@ -351,6 +356,10 @@ footer a:hover { color: var(--zlata); }
       <a href="/sk/encyklopedia/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
       <a href="/en/wiki/" hreflang="en" lang="en" class="aktivni" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
       <a href="/de/lexikon/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
+      <a href="/pl/encyklopedia/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
+      <a href="/es/enciclopedia/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
+      <a href="/fr/encyclopedie/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
+      <a href="/pt/enciclopedia/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
     </div>
   </nav>
 </header>

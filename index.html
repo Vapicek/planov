@@ -10,7 +10,11 @@
 <link rel="alternate" hreflang="sk" href="https://planov.cz/sk/">
 <link rel="alternate" hreflang="en" href="https://planov.cz/en/">
 <link rel="alternate" hreflang="de" href="https://planov.cz/de/">
-<link rel="alternate" hreflang="x-default" href="https://planov.cz/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
 <meta name="seznam-wmt" content="CqkbfQjwvyB3odmXx73ee1COhKGYRlj8" />
@@ -49,7 +53,7 @@
       var s = localStorage.getItem('planov-lang');
       if (L === 'cs' && !s && !/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) {
         var b = (navigator.language || '').slice(0, 2).toLowerCase();
-        var cil = b === 'cs' ? '' : ({ sk: '/sk/', de: '/de/' }[b] || '/en/');
+        var cil = b === 'cs' ? '' : ({ sk: '/sk/', de: '/de/', pl: '/pl/', es: '/es/', fr: '/fr/', pt: '/pt/' }[b] || '/en/');
         if (cil) { location.replace(cil + location.hash); return; }
       }
       localStorage.setItem('planov-lang', L);
@@ -65,7 +69,7 @@
   "url": "https://planov.cz/",
   "image": "https://planov.cz/assets/og.jpg",
   "description": "Česká budovatelská hra zdarma v prohlížeči i na mobilu. Postav si vlastní vesničku, plň úkoly a navštěvuj přátele.",
-  "inLanguage": ["cs", "sk", "en", "de"],
+  "inLanguage": ["cs", "sk", "en", "de", "pl", "es", "fr", "pt"],
   "genre": ["Budovatelská hra", "Strategie", "Simulace", "Casual"],
   "gamePlatform": ["Webový prohlížeč", "Android"],
   "applicationCategory": "Game",
@@ -131,6 +135,8 @@ h1, h2, h3 { font-family: 'Lora', Georgia, serif; line-height: 1.15; margin: 0 0
 .jazyky a:hover { opacity: 1; transform: translateY(-1px); }
 .jazyky a.aktivni { opacity: 1; outline: 2px solid var(--zlata); outline-offset: 1px; }
 .jazyky img { width: 30px; height: 20px; display: block; }
+@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
+@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
 
 /* ---------- tlačítka ---------- */
 .tl {
@@ -312,6 +318,10 @@ footer a:hover { color: var(--zlata); }
       <a href="/sk/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
       <a href="/en/" hreflang="en" lang="en" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
       <a href="/de/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
+      <a href="/pl/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
+      <a href="/es/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
+      <a href="/fr/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
+      <a href="/pt/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
     </div>
   </nav>
 </header>
@@ -498,7 +508,7 @@ footer a:hover { color: var(--zlata); }
         </div>
         <div>
           <h3>Česká hra s českou atmosférou</h3>
-          <p>Hospoda U Krtka, pekárna, hasičárna, fotbal s vlastním týmem a Vánoce s adventním kalendářem. Pláňov je česká hra v prohlížeči od českého autora – a hrát ji můžeš i slovensky, anglicky a německy.</p>
+          <p>Hospoda U Krtka, pekárna, hasičárna, fotbal s vlastním týmem a Vánoce s adventním kalendářem. Pláňov je česká hra v prohlížeči od českého autora – a hrát ji můžeš i slovensky, anglicky, německy, polsky, španělsky, francouzsky a portugalsky.</p>
         </div>
       </div>
       <p class="vse objev">Všechny budovy a obyvatele najdeš v <a href="/encyklopedie/">encyklopedii</a>, tipy pro začátečníky v <a href="/navod/">návodu</a>.</p>

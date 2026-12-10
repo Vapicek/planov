@@ -10,7 +10,11 @@
 <link rel="alternate" hreflang="sk" href="https://planov.cz/sk/novinky/">
 <link rel="alternate" hreflang="en" href="https://planov.cz/en/news/">
 <link rel="alternate" hreflang="de" href="https://planov.cz/de/neuigkeiten/">
-<link rel="alternate" hreflang="x-default" href="https://planov.cz/novinky/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/aktualnosci/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/noticias/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/actualites/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/novidades/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/news/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
 <meta property="og:type" content="article">
@@ -51,6 +55,16 @@
  "inLanguage": "en",
  "url": "https://planov.cz/en/news/",
  "blogPost": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Version 0.29: Pláňov speaks eight languages",
+   "datePublished": "2026-12-11",
+   "author": {
+    "@type": "Person",
+    "name": "Aleš Jaroš"
+   },
+   "url": "https://planov.cz/en/news/#verze-0-29"
+  },
   {
    "@type": "BlogPosting",
    "headline": "The advent calendar is almost here",
@@ -435,7 +449,8 @@ footer a:hover { color: var(--zlata); }
 .jazyky a:hover { opacity: 1; }
 .jazyky a.aktivni { opacity: 1; outline-color: var(--zlata); }
 .jazyky img { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-@media (max-width: 420px) { .jazyky img { width: 24px; height: 16px; } .jazyky { gap: 6px; } }
+@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
+@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
 .podstranka { padding: 96px 0 30px; }
 .zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
 .zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
@@ -507,6 +522,10 @@ footer a:hover { color: var(--zlata); }
       <a href="/sk/novinky/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
       <a href="/en/news/" hreflang="en" lang="en" class="aktivni" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
       <a href="/de/neuigkeiten/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
+      <a href="/pl/aktualnosci/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
+      <a href="/es/noticias/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
+      <a href="/fr/actualites/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
+      <a href="/pt/novidades/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
     </div>
   </nav>
 </header>
@@ -520,6 +539,7 @@ footer a:hover { color: var(--zlata); }
   <a href="/en/news/" class="aktivni" aria-current="page">News</a>
 </nav>
 <div class="hlava"><h1>What’s new in Pláňov</h1><p>What’s new in Pláňov. The game grows with every version – new buildings, residents and improvements.</p></div><div class="clanek">
+<article class="zprava" id="verze-0-29"><h2>Version 0.29: Pláňov speaks eight languages</h2><div class="datum">December 2026</div><ul><li>The game and website are now also in <b>Polish, Spanish, French and Portuguese (Brazil)</b>.</li><li>The game picks the language from your phone or browser – switch it with the flags in Settings.</li><li>New flags in the website menu.</li></ul></article>
 <article class="zprava" id="advent-2026"><h2>The advent calendar is almost here</h2><div class="datum">From 1 December 2026</div><p>From 1 December, one advent calendar window opens in Pláňov every day. Inside are Christmas trees, snowmen, mulled wine, presents and Coins. Hold on until Christmas Eve and you’ll get a giant Christmas tree for the village square.</p><p>See every Christmas item in the <a href="/en/wiki/#vanoce">wiki</a>.</p></article>
 <article class="zprava" id="verze-0-28"><h2>Version 0.28: Thermal Spa and a trial game</h2><div class="datum">December 2026</div><p>A new monumental building and more improvements.</p><ul><li><b>Thermal Spa</b> (from level 70) in the new <b>Special</b> shop tab. It's built in 4 stages of 4 days each: geothermal well, spa building with sauna, outdoor thermal pool and luxury wellness with a golden spring. Finished stages speed up villagers' tasks by up to 10 %, and completing it earns the <b>Spa tycoon</b> badge.</li><li><b>Trial game without signing up</b> in the browser – try Pláňov without an account.</li><li><b>Pedestrian crossings</b> are now added and removed by you – just tap the road.</li><li>Goods can be thrown out of the warehouse.</li><li>Windows no longer get cut off on narrow screens (phone in portrait).</li><li>Fixes: every building has its own production.</li></ul></article>
 <article class="zprava" id="verze-0-27"><h2>Version 0.27: bends, car parks and firefighters on call</h2><div class="datum">December 2026</div><p>Road and traffic improvements.</p><ul><li><b>Road bends with one tap</b>: when building a road in a row, the blue side arrow lays a whole bend. Traffic lights only at real junctions.</li><li>Roads move by one tile and can be built across paths (making a crossing) and over the river (road bridge).</li><li>Vehicles no longer turn around in junctions or bends.</li><li>The <b>bus stop</b> turns to face the road by itself and can be built on any side.</li><li>The <b>car park</b> is bigger, the car parks at a right angle and is bought at the car park.</li><li>When there is a fire, <b>tap the fire station</b> and the firefighters set off.</li><li>Cars and buses are no longer drawn over buildings; fixed images of the new houses and the bus station.</li></ul></article>

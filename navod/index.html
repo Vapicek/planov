@@ -10,7 +10,11 @@
 <link rel="alternate" hreflang="sk" href="https://planov.cz/sk/navod/">
 <link rel="alternate" hreflang="en" href="https://planov.cz/en/guide/">
 <link rel="alternate" hreflang="de" href="https://planov.cz/de/anleitung/">
-<link rel="alternate" hreflang="x-default" href="https://planov.cz/navod/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/poradnik/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/guia/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/guide/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/guia/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/guide/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
 <meta property="og:type" content="article">
@@ -85,7 +89,7 @@
    "name": "V jakých jazycích je hra?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "V češtině, slovenštině, angličtině a němčině. Jazyk přepneš vlaječkou na přihlašovací obrazovce nebo v Nastavení."
+    "text": "V češtině, slovenštině, angličtině, němčině, polštině, španělštině, francouzštině a portugalštině. Jazyk přepneš vlaječkou na přihlašovací obrazovce nebo v Nastavení."
    }
   }
  ]
@@ -312,7 +316,8 @@ footer a:hover { color: var(--zlata); }
 .jazyky a:hover { opacity: 1; }
 .jazyky a.aktivni { opacity: 1; outline-color: var(--zlata); }
 .jazyky img { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-@media (max-width: 420px) { .jazyky img { width: 24px; height: 16px; } .jazyky { gap: 6px; } }
+@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
+@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
 .podstranka { padding: 96px 0 30px; }
 .zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
 .zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
@@ -384,6 +389,10 @@ footer a:hover { color: var(--zlata); }
       <a href="/sk/navod/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
       <a href="/en/guide/" hreflang="en" lang="en" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
       <a href="/de/anleitung/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
+      <a href="/pl/poradnik/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
+      <a href="/es/guia/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
+      <a href="/fr/guide/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
+      <a href="/pt/guia/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
     </div>
   </nav>
 </header>
@@ -409,7 +418,7 @@ footer a:hover { color: var(--zlata); }
 <section id="vanoce"><h2>Vánoce v Pláňově</h2><p>V prosinci se Pláňov mění ve vánoční vesničku. Od 1. do 24. prosince se každý den otevírá okénko <b>adventního kalendáře</b> s dárkem – na Štědrý den čeká velký vánoční strom na náves. Na <b>vánočním trhu</b> si můžeš koupit sáně, soba, betlém, kluziště a další ozdoby, které jinde nejsou. A po městě se válí sněhové koule – sbírej je, vyplatí se to.</p></section>
 <section id="stadion"><h2>Fotbalový stadion</h2><p>Od úrovně 10 si můžeš postavit fotbalový stadion a založit <b>vlastní tým</b> – vymyslíš název, barvy dresů a dostaneš 11 hráčů. Trénuj je, jednou denně hraj ligový zápas proti počítači a postupuj až do nejvyšší ligy. Jednou denně můžeš odehrát i přátelák s kamarádem. Stadion jde vylepšit o tribuny, trávník, šatnu a osvětlení.</p></section>
 <section id="tipy"><h2>Tipy a triky</h2><ul><li>Hraj na mobilu i na PC – vesnička se ukládá do cloudu, stačí se přihlásit stejným účtem.</li><li>Dej si hru na plochu telefonu (v Safari <b>Sdílet → Přidat na plochu</b>, v Chromu <b>⋮ → Přidat na plochu</b>). Pak se otevírá jako aplikace.</li><li>Na začátku stav levné domy, které se rychle staví – rychle tak získáš první úrovně.</li><li>Vybírej peníze pravidelně. Dům, ze kterého nevybereš, nezačne vydělávat znovu.</li><li>Sleduj <a href="/novinky/">novinky</a> – s každou verzí přibývají nové věci.</li></ul></section>
-<section id="faq"><h2>Časté otázky</h2><details><summary>Je Pláňov zdarma?</summary><p>Ano. Pláňov je celý zdarma, bez reklam a bez placení ve hře.</p></details><details><summary>Musím něco stahovat?</summary><p>Ne. Hra běží přímo v prohlížeči na mobilu, tabletu i počítači. Pro Android je navíc ke stažení aplikace.</p></details><details><summary>Dá se Pláňov hrát na iPhonu?</summary><p>Ano, v Safari. Hru si můžeš přidat na plochu přes Sdílet → Přidat na plochu a otevírat ji jako aplikaci.</p></details><details><summary>Uloží se mi hra?</summary><p>Ano. Vesnička se ukládá do cloudu k tvému účtu, takže můžeš hrát střídavě na mobilu i na počítači.</p></details><details><summary>V jakých jazycích je hra?</summary><p>V češtině, slovenštině, angličtině a němčině. Jazyk přepneš vlaječkou na přihlašovací obrazovce nebo v Nastavení.</p></details></section>
+<section id="faq"><h2>Časté otázky</h2><details><summary>Je Pláňov zdarma?</summary><p>Ano. Pláňov je celý zdarma, bez reklam a bez placení ve hře.</p></details><details><summary>Musím něco stahovat?</summary><p>Ne. Hra běží přímo v prohlížeči na mobilu, tabletu i počítači. Pro Android je navíc ke stažení aplikace.</p></details><details><summary>Dá se Pláňov hrát na iPhonu?</summary><p>Ano, v Safari. Hru si můžeš přidat na plochu přes Sdílet → Přidat na plochu a otevírat ji jako aplikaci.</p></details><details><summary>Uloží se mi hra?</summary><p>Ano. Vesnička se ukládá do cloudu k tvému účtu, takže můžeš hrát střídavě na mobilu i na počítači.</p></details><details><summary>V jakých jazycích je hra?</summary><p>V češtině, slovenštině, angličtině, němčině, polštině, španělštině, francouzštině a portugalštině. Jazyk přepneš vlaječkou na přihlašovací obrazovce nebo v Nastavení.</p></details></section>
 </article>
 <section class="vyzva">
   <h2>Chceš to vidět na vlastní oči?</h2>
