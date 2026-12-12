@@ -14,6 +14,12 @@
 <link rel="alternate" hreflang="es" href="https://planov.cz/es/noticias/">
 <link rel="alternate" hreflang="fr" href="https://planov.cz/fr/actualites/">
 <link rel="alternate" hreflang="pt" href="https://planov.cz/pt/novidades/">
+<link rel="alternate" hreflang="hu" href="https://planov.cz/hu/hirek/">
+<link rel="alternate" hreflang="it" href="https://planov.cz/it/novita/">
+<link rel="alternate" hreflang="fi" href="https://planov.cz/fi/uutiset/">
+<link rel="alternate" hreflang="sv" href="https://planov.cz/sv/nyheter/">
+<link rel="alternate" hreflang="uk" href="https://planov.cz/uk/novyny/">
+<link rel="alternate" hreflang="hr" href="https://planov.cz/hr/novosti/">
 <link rel="alternate" hreflang="x-default" href="https://planov.cz/en/news/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
@@ -55,6 +61,16 @@
  "inLanguage": "en",
  "url": "https://planov.cz/en/news/",
  "blogPost": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Version 0.36: 14 languages, coloured cars and smarter junctions",
+   "datePublished": "2026-12-13",
+   "author": {
+    "@type": "Person",
+    "name": "Aleš Jaroš"
+   },
+   "url": "https://planov.cz/en/news/#verze-0-36"
+  },
   {
    "@type": "BlogPosting",
    "headline": "Version 0.34: a new economy inspired by Tapped Out",
@@ -456,13 +472,17 @@ footer a.fb-odkaz svg, footer a.ig-odkaz svg { width: 17px; height: 17px; flex: 
 }
 
 /* ---------- podstránky ---------- */
-.jazyky { display: flex; gap: 8px; align-items: center; margin-left: 6px; }
-.jazyky a { display: block; border-radius: 4px; line-height: 0; opacity: .75; outline: 2px solid transparent; transition: opacity .15s, outline-color .15s; }
-.jazyky a:hover { opacity: 1; }
-.jazyky a.aktivni { opacity: 1; outline-color: var(--zlata); }
-.jazyky img { width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
-@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
+.jazyky { position: relative; margin-left: 6px; }
+.jazyky > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: .92rem; white-space: nowrap; user-select: none; }
+.jazyky > summary::-webkit-details-marker { display: none; }
+.jazyky > summary:hover { background: rgba(255,255,255,.16); }
+.jazyky > summary::after { content: '▾'; opacity: .8; }
+.jazyky img { width: 24px; height: 16px; display: block; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+.jazyky .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 2px; padding: 8px; border-radius: 12px; background: #1d2433; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.jazyky .menu a { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px; color: #e8ecf3; text-decoration: none; font-size: .92rem; white-space: nowrap; }
+.jazyky .menu a:hover { background: rgba(255,255,255,.08); color: var(--zlata); }
+.jazyky .menu a.aktivni { background: rgba(255,210,90,.14); color: var(--zlata); }
+@media (max-width: 600px) { .jazyky > summary span { display: none; } .jazyky .menu { grid-template-columns: 1fr 1fr; width: min(94vw, 360px); } .jazyky .menu a { font-size: .85rem; padding: 6px 8px; gap: 7px; } }
 .podstranka { padding: 96px 0 30px; }
 .zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
 .zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
@@ -529,16 +549,25 @@ footer a.fb-odkaz svg, footer a.ig-odkaz svg { width: 17px; height: 17px; flex: 
     <a class="odkaz" href="/en/wiki/">Wiki</a>
     <a class="odkaz" href="/en/guide/">Guide</a>
     <a class="odkaz" href="/en/news/">News</a>
-    <div class="jazyky">
-      <a href="/novinky/" hreflang="cs" lang="cs" title="Čeština" onclick="try{localStorage.setItem('planov-lang','cs')}catch(e){}"><img src="/assets/vlajky/cs.svg" alt="Čeština" width="30" height="20"></a>
-      <a href="/sk/novinky/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
-      <a href="/en/news/" hreflang="en" lang="en" class="aktivni" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
-      <a href="/de/neuigkeiten/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
-      <a href="/pl/aktualnosci/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
-      <a href="/es/noticias/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
-      <a href="/fr/actualites/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
-      <a href="/pt/novidades/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
-    </div>
+    <details class="jazyky">
+      <summary aria-label="Language"><img src="/assets/vlajky/en.svg" alt="" width="24" height="16"><span>English</span></summary>
+      <div class="menu">
+        <a href="/novinky/" hreflang="cs" lang="cs" onclick="try{localStorage.setItem('planov-lang','cs')}catch(e){}"><img src="/assets/vlajky/cs.svg" alt="" width="24" height="16">Čeština</a>
+        <a href="/sk/novinky/" hreflang="sk" lang="sk" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="" width="24" height="16">Slovenčina</a>
+        <a href="/en/news/" hreflang="en" lang="en" class="aktivni" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="" width="24" height="16">English</a>
+        <a href="/de/neuigkeiten/" hreflang="de" lang="de" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="" width="24" height="16">Deutsch</a>
+        <a href="/pl/aktualnosci/" hreflang="pl" lang="pl" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="" width="24" height="16">Polski</a>
+        <a href="/es/noticias/" hreflang="es" lang="es" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="" width="24" height="16">Español</a>
+        <a href="/fr/actualites/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="" width="24" height="16">Français</a>
+        <a href="/pt/novidades/" hreflang="pt" lang="pt" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="" width="24" height="16">Português</a>
+        <a href="/hu/hirek/" hreflang="hu" lang="hu" onclick="try{localStorage.setItem('planov-lang','hu')}catch(e){}"><img src="/assets/vlajky/hu.svg" alt="" width="24" height="16">Magyar</a>
+        <a href="/it/novita/" hreflang="it" lang="it" onclick="try{localStorage.setItem('planov-lang','it')}catch(e){}"><img src="/assets/vlajky/it.svg" alt="" width="24" height="16">Italiano</a>
+        <a href="/fi/uutiset/" hreflang="fi" lang="fi" onclick="try{localStorage.setItem('planov-lang','fi')}catch(e){}"><img src="/assets/vlajky/fi.svg" alt="" width="24" height="16">Suomi</a>
+        <a href="/sv/nyheter/" hreflang="sv" lang="sv" onclick="try{localStorage.setItem('planov-lang','sv')}catch(e){}"><img src="/assets/vlajky/sv.svg" alt="" width="24" height="16">Svenska</a>
+        <a href="/uk/novyny/" hreflang="uk" lang="uk" onclick="try{localStorage.setItem('planov-lang','uk')}catch(e){}"><img src="/assets/vlajky/uk.svg" alt="" width="24" height="16">Українська</a>
+        <a href="/hr/novosti/" hreflang="hr" lang="hr" onclick="try{localStorage.setItem('planov-lang','hr')}catch(e){}"><img src="/assets/vlajky/hr.svg" alt="" width="24" height="16">Hrvatski</a>
+      </div>
+    </details>
   </nav>
 </header>
 
@@ -551,6 +580,7 @@ footer a.fb-odkaz svg, footer a.ig-odkaz svg { width: 17px; height: 17px; flex: 
   <a href="/en/news/" class="aktivni" aria-current="page">News</a>
 </nav>
 <div class="hlava"><h1>What’s new in Pláňov</h1><p>What’s new in Pláňov. The game grows with every version – new buildings, residents and improvements.</p></div><div class="clanek">
+<article class="zprava" id="verze-0-36"><h2>Version 0.36: 14 languages, coloured cars and smarter junctions</h2><div class="datum">December 2026</div><p>Pláňov speaks six more languages and traffic got smarter.</p><ul><li>The game and website are now also in <b>Hungarian, Italian, Finnish, Swedish, Ukrainian and Croatian</b> – 14 languages in total. Pick your language with a single flag button.</li><li><b>Car colour</b>: when you buy a car at the car park, choose from 10 colours – and change it later for free.</li><li><b>Junctions</b>: cars cross a junction in one smooth curve, no longer drive in circles and obey the traffic light at the stop line.</li><li>Cars wait in line behind each other in front of a snowdrift.</li><li>The <b>Thermal Spa</b> now costs 100,000 Coin.</li><li>The Android app restarts by itself after downloading an update.</li><li>Pláňov is on <b>Facebook</b> and <b>Instagram</b> – find the links in Settings and in the website footer.</li></ul></article>
 <article class="zprava" id="verze-0-34"><h2>Version 0.34: a new economy inspired by Tapped Out</h2><div class="datum">December 2026</div><p>Money in Pláňov was piling up too fast, so we rebuilt the economy after The Simpsons: Tapped Out.</p><ul><li><b>Building income</b> now depends mainly on the length of the round – short rounds earn more per hour, long ones suit the night. Buildings from higher levels earn a little more.</li><li><b>Building upgrades are gone.</b> A building is built once and that’s it; previously upgraded buildings are back to the base level.</li><li><b>Resident tasks</b> are now the main source of money (rewards are a third lower).</li><li><b>Cheaper</b> player training, stadium upgrades, instant finishing and thermal spa stages.</li><li>Five buildings got more expensive: School, Pastry Shop, Brewery, Lookout Tower and Manor.</li></ul><p>All the new earnings are in the <a href="/en/wiki/">wiki</a>.</p></article>
 <article class="zprava" id="verze-0-29"><h2>Version 0.29: Pláňov speaks eight languages</h2><div class="datum">December 2026</div><ul><li>The game and website are now also in <b>Polish, Spanish, French and Portuguese (Brazil)</b>.</li><li>The game picks the language from your phone or browser – switch it with the flags in Settings.</li><li>New flags in the website menu.</li></ul></article>
 <article class="zprava" id="advent-2026"><h2>The advent calendar is almost here</h2><div class="datum">From 1 December 2026</div><p>From 1 December, one advent calendar window opens in Pláňov every day. Inside are Christmas trees, snowmen, mulled wine, presents and Coins. Hold on until Christmas Eve and you’ll get a giant Christmas tree for the village square.</p><p>See every Christmas item in the <a href="/en/wiki/#vanoce">wiki</a>.</p></article>

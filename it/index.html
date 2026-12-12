@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pláňov – gioco gratuito di costruire un villaggio nel browser e sul telefono</title>
+<meta name="description" content="Pláňov è un gioco gratuito in cui costruisci un villaggio. Costruisci il tuo villaggio innevato, riporta a casa gli abitanti, completa le missioni, decora per Natale e visita i tuoi amici. Gioca subito nel browser o sul telefono.">
+<link rel="canonical" href="https://planov.cz/it/">
+<link rel="alternate" hreflang="cs" href="https://planov.cz/">
+<link rel="alternate" hreflang="sk" href="https://planov.cz/sk/">
+<link rel="alternate" hreflang="en" href="https://planov.cz/en/">
+<link rel="alternate" hreflang="de" href="https://planov.cz/de/">
+<link rel="alternate" hreflang="pl" href="https://planov.cz/pl/">
+<link rel="alternate" hreflang="es" href="https://planov.cz/es/">
+<link rel="alternate" hreflang="fr" href="https://planov.cz/fr/">
+<link rel="alternate" hreflang="pt" href="https://planov.cz/pt/">
+<link rel="alternate" hreflang="hu" href="https://planov.cz/hu/">
+<link rel="alternate" hreflang="it" href="https://planov.cz/it/">
+<link rel="alternate" hreflang="fi" href="https://planov.cz/fi/">
+<link rel="alternate" hreflang="sv" href="https://planov.cz/sv/">
+<link rel="alternate" hreflang="uk" href="https://planov.cz/uk/">
+<link rel="alternate" hreflang="hr" href="https://planov.cz/hr/">
+<link rel="alternate" hreflang="x-default" href="https://planov.cz/en/">
+<meta name="theme-color" content="#152033">
+<meta name="author" content="Aleš Jaroš">
+<meta name="seznam-wmt" content="CqkbfQjwvyB3odmXx73ee1COhKGYRlj8" />
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pláňov">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://planov.cz/it/">
+<meta property="og:title" content="Pláňov – costruisci il tuo villaggio">
+<meta property="og:description" content="Gioco gratuito di costruire un villaggio nel browser e sul telefono. Costruisci, completa missioni, decora per Natale e visita gli amici.">
+<meta property="og:image" content="https://planov.cz/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" as="image" href="/assets/hero-1100.webp" imagesrcset="/assets/hero-700.webp 700w, /assets/hero-1100.webp 1100w, /assets/hero-1248.webp 1248w" imagesizes="100vw">
+<link rel="preload" as="font" type="font/woff" href="/assets/lora.woff" crossorigin>
+
+<script>
+  // Kdo má hru přidanou na ploše, jde rovnou do hry.
+  if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) {
+    location.replace('/hra/');
+  }
+  // Vánoční výzdoba se zapíná sama: od 15. listopadu do 6. ledna.
+  (function () {
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    if ((m === 11 && day >= 15) || m === 12 || (m === 1 && day <= 6)) document.documentElement.classList.add('vanoce');
+  })();
+</script>
+<script>
+  (function () {
+    var L = 'it';
+    try {
+      var s = localStorage.getItem('planov-lang');
+      if (L === 'cs' && !s && !/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) {
+        var b = (navigator.language || '').slice(0, 2).toLowerCase();
+        var cil = b === 'cs' ? '' : ({ sk: '/sk/', de: '/de/', pl: '/pl/', es: '/es/', fr: '/fr/', pt: '/pt/', hu: '/hu/', it: '/it/', fi: '/fi/', sv: '/sv/', uk: '/uk/', hr: '/hr/' }[b] || '/en/');
+        if (cil) { location.replace(cil + location.hash); return; }
+      }
+      localStorage.setItem('planov-lang', L);
+    } catch (e) {}
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Pláňov",
+  "url": "https://planov.cz/it/",
+  "image": "https://planov.cz/assets/og.jpg",
+  "description": "Gioco gratuito di costruire un villaggio nel browser e sul telefono. Costruisci il tuo villaggio, completa missioni e visita gli amici.",
+  "inLanguage": ["cs", "sk", "en", "de", "pl", "es", "fr", "pt", "hu", "it", "fi", "sv", "uk", "hr"],
+  "genre": ["Gestionale", "Strategia", "Simulazione", "Casual"],
+  "gamePlatform": ["Browser web", "Android"],
+  "applicationCategory": "Game",
+  "operatingSystem": "Web, Android",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CZK"},
+  "author": {"@type": "Person", "name": "Aleš Jaroš"}
+}
+</script>
+
+<style>
+@font-face { font-family: 'Lora'; src: url('/assets/lora.woff') format('woff'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/assets/poppins-400.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/assets/poppins-500.woff') format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/assets/poppins-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+:root {
+  --noc: #101826;
+  --noc2: #152033;
+  --karta: #1c2a40;
+  --drevo: #6b4425;
+  --drevo-svetle: #9a6a3e;
+  --zlata: #ffd65a;
+  --zlata-tmava: #c98b1c;
+  --zelena: #5cc26a;
+  --zelena-tmava: #2e7d3c;
+  --cervena: #c0392b;
+  --text: #f4efe6;
+  --text2: #c9c2b4;
+  --stin: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --r: 18px;
+  --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--noc); color: var(--text);
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px; line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--zlata); }
+h1, h2, h3 { font-family: 'Lora', Georgia, serif; line-height: 1.15; margin: 0 0 .5em; }
+.obal { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+
+/* ---------- horní lišta ---------- */
+.lista {
+  position: fixed; inset: 0 0 auto 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(20px, env(safe-area-inset-left)) 12px max(20px, env(safe-area-inset-right));
+  transition: background .3s, box-shadow .3s;
+}
+.vanoce .lista:not(.pevna) { padding-top: 34px; }
+.lista.pevna { background: rgba(16, 24, 38, 0.92); box-shadow: 0 2px 18px rgba(0,0,0,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.lista .znak { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--zlata); font-family: 'Lora', serif; font-weight: 700; font-size: 1.35rem; }
+.lista .znak img { width: 34px; height: 34px; border-radius: 9px; }
+.lista nav { display: flex; align-items: center; gap: 20px; }
+.lista nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: .95rem; opacity: .9; }
+.lista nav a:hover { opacity: 1; color: var(--zlata); }
+@media (max-width: 860px) { .lista nav a.odkaz { display: none; } }
+
+.jazyky { position: relative; margin-left: 6px; }
+.jazyky > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: .92rem; white-space: nowrap; user-select: none; }
+.jazyky > summary::-webkit-details-marker { display: none; }
+.jazyky > summary:hover { background: rgba(255,255,255,.16); }
+.jazyky > summary::after { content: '▾'; opacity: .8; }
+.jazyky img { width: 24px; height: 16px; display: block; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+.jazyky .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 2px; padding: 8px; border-radius: 12px; background: #1d2433; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.jazyky .menu a { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px; color: #e8ecf3; text-decoration: none; font-size: .92rem; white-space: nowrap; }
+.jazyky .menu a:hover { background: rgba(255,255,255,.08); color: var(--zlata); }
+.jazyky .menu a.aktivni { background: rgba(255,210,90,.14); color: var(--zlata); }
+@media (max-width: 600px) { .jazyky > summary span { display: none; } .jazyky .menu { grid-template-columns: 1fr 1fr; width: min(94vw, 360px); } .jazyky .menu a { font-size: .85rem; padding: 6px 8px; gap: 7px; } }
+
+/* ---------- tlačítka ---------- */
+.tl {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 34px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 700 1.1rem/1 'Poppins', sans-serif; text-decoration: none; letter-spacing: .02em;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.tl:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.tl:active { transform: translateY(1px); }
+.tl-hrat { color: #fff; background: linear-gradient(#6fd67d, var(--zelena-tmava)); box-shadow: 0 6px 0 #1f5a2a, 0 12px 28px rgba(0,0,0,.45); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.tl-hrat:hover { box-shadow: 0 8px 0 #1f5a2a, 0 16px 32px rgba(0,0,0,.5); }
+.tl-druhe { color: var(--text); background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tl svg { width: 1.2em; height: 1.2em; flex: none; }
+
+/* ---------- úvod přes celou obrazovku ---------- */
+.uvod {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center; text-align: center; overflow: hidden;
+  padding: 110px 20px 90px;
+}
+.uvod picture, .uvod .pozadi { position: absolute; inset: 0; }
+.uvod .pozadi img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.uvod::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(16,24,38,.25) 0%, rgba(16,24,38,.6) 70%),
+    linear-gradient(to bottom, rgba(16,24,38,.55) 0%, rgba(16,24,38,0) 30%, rgba(16,24,38,0) 60%, var(--noc) 100%);
+}
+.uvod .obsah { position: relative; z-index: 2; max-width: 820px; }
+.titul {
+  font-size: clamp(3.6rem, 13vw, 8.5rem); font-weight: 700; letter-spacing: .02em; margin: 0;
+  color: var(--zlata);
+  text-shadow: 0 3px 0 #7a4a12, 0 6px 0 #4a2a08, 0 12px 30px rgba(0,0,0,.6);
+}
+.podtitul { font-size: clamp(1.1rem, 2.6vw, 1.55rem); font-weight: 500; margin: .3em auto 1.6em; max-width: 30em; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.tlacitka { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.male { margin-top: 18px; font-size: .92rem; color: var(--text2); text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+.odpocet {
+  display: none; margin: 0 auto 22px; padding: 8px 18px; width: fit-content; border-radius: 999px;
+  background: rgba(192, 57, 43, .85); color: #fff; font-weight: 700; font-size: .98rem; box-shadow: var(--stin);
+}
+.vanoce .odpocet { display: block; }
+.dolu { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); color: var(--text); opacity: .75; animation: houpani 2s ease-in-out infinite; }
+.dolu svg { width: 34px; height: 34px; }
+@keyframes houpani { 50% { transform: translate(-50%, 8px); } }
+@media (max-width: 560px) {
+  .tlacitka { flex-direction: column; align-items: stretch; }
+  .tl { width: 100%; }
+}
+
+/* ---------- vánoční světýlka a sníh ---------- */
+.svetylka { display: none; position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 40px; pointer-events: none; }
+.vanoce .svetylka { display: block; }
+.svetylka svg { width: 100%; height: 100%; }
+.svetylka .zarovka { animation: blik 1.6s ease-in-out infinite; }
+.svetylka .zarovka:nth-child(3n) { animation-delay: .5s; }
+.svetylka .zarovka:nth-child(3n+1) { animation-delay: 1s; }
+@keyframes blik { 50% { opacity: .35; } }
+#snih { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: none; }
+.vanoce #snih { display: block; }
+
+/* ---------- sekce ---------- */
+section { padding: 90px 0; }
+.nadpis { text-align: center; margin-bottom: 46px; }
+.nadpis h2 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--zlata); }
+.nadpis p { color: var(--text2); max-width: 40em; margin: 0 auto; }
+
+.karty { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+.karta {
+  background: linear-gradient(180deg, #22324c, var(--karta)); border-radius: var(--r);
+  padding: 26px 24px 28px; box-shadow: var(--stin); border: 1px solid rgba(255,255,255,.06);
+  display: flex; flex-direction: column; transition: transform .2s;
+}
+.karta:hover { transform: translateY(-4px); }
+.karta .obr { height: 170px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 18px; }
+.karta .obr img { max-height: 170px; width: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.4)); }
+.karta .obr.dva img { max-height: 150px; }
+.karta .obr.dva img + img { margin-left: -24px; }
+.karta h3 { font-size: 1.4rem; color: var(--text); }
+.karta p { margin: 0; color: var(--text2); font-size: .98rem; }
+
+.stitky { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 44px; }
+.stitek { padding: 9px 18px; border-radius: 999px; background: rgba(255, 214, 90, .1); border: 1px solid rgba(255, 214, 90, .35); color: var(--zlata); font-weight: 500; font-size: .95rem; }
+
+/* pruh s budovami */
+.budovy { background: linear-gradient(180deg, var(--noc), #18253b 50%, var(--noc)); overflow: hidden; }
+.pas { display: flex; gap: 34px; align-items: flex-end; width: max-content; animation: jizda 60s linear infinite; padding: 10px 0 20px; }
+.pas img { height: 150px; width: auto; filter: drop-shadow(0 10px 10px rgba(0,0,0,.45)); }
+.budovy:hover .pas { animation-play-state: paused; }
+@keyframes jizda { to { transform: translateX(-50%); } }
+
+/* galerie */
+.galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.galerie a { display: block; border-radius: 14px; overflow: hidden; box-shadow: var(--stin); aspect-ratio: 16 / 9; background: var(--karta); cursor: zoom-in; }
+.galerie img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.galerie a:hover img { transform: scale(1.04); }
+.galerie:empty { display: none; }
+
+/* jak začít */
+.kroky { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; counter-reset: krok; }
+.krok { position: relative; padding: 30px 24px 26px 24px; border-radius: var(--r); background: rgba(255,255,255,.04); border: 1px dashed rgba(255,255,255,.18); }
+.krok::before {
+  counter-increment: krok; content: counter(krok);
+  position: absolute; top: -20px; left: 22px; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 1.2rem 'Lora', serif; color: #3b2508;
+  background: linear-gradient(var(--zlata), var(--zlata-tmava)); box-shadow: 0 4px 10px rgba(0,0,0,.4);
+}
+.krok h3 { font-size: 1.2rem; margin-top: .4em; }
+.krok p { margin: 0; color: var(--text2); font-size: .96rem; }
+
+/* starosta */
+.starosta { display: grid; grid-template-columns: 220px 1fr; gap: 34px; align-items: center; max-width: 900px; margin: 0 auto; }
+.starosta img { width: 220px; filter: drop-shadow(0 12px 16px rgba(0,0,0,.5)); }
+.bublina { position: relative; background: #f6efe1; color: #3a2a18; padding: 26px 30px; border-radius: 22px; box-shadow: var(--stin); font-size: 1.08rem; }
+.bublina::before { content: ''; position: absolute; left: -16px; top: 50%; transform: translateY(-50%); border: 16px solid transparent; border-left: 0; border-right-color: #f6efe1; }
+.bublina b { color: #8a4b0f; }
+@media (max-width: 680px) {
+  .starosta { grid-template-columns: 1fr; text-align: center; }
+  .starosta img { width: 160px; margin: 0 auto; }
+  .bublina::before { left: 50%; top: -16px; transform: translateX(-50%); border: 16px solid transparent; border-top: 0; border-bottom-color: #f6efe1; }
+}
+
+/* novinky */
+.novinky { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+.novinka { display: grid; grid-template-columns: 90px 1fr; gap: 18px; padding: 20px 22px; border-radius: 14px; background: var(--karta); }
+.novinka .verze { font: 700 1.1rem 'Lora', serif; color: var(--zlata); }
+.novinka ul { margin: 0; padding-left: 1.1em; color: var(--text2); }
+@media (max-width: 520px) { .novinka { grid-template-columns: 1fr; gap: 6px; } }
+
+/* texty pro vyhledávače */
+.texty { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.texty h3 { color: var(--zlata); font-size: 1.25rem; }
+.texty p { color: var(--text2); margin: 0; }
+.vse { text-align: center; margin-top: 28px; color: var(--text2); }
+#proc { padding-top: 20px; }
+.vse a { font-weight: 500; }
+
+/* závěr */
+.zaver { text-align: center; background: radial-gradient(ellipse at center, #22324c 0%, var(--noc) 70%); }
+.zaver h2 { font-size: clamp(2rem, 5vw, 3.2rem); color: var(--zlata); }
+.zaver p { color: var(--text2); margin-bottom: 1.6em; }
+
+/* patička */
+footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08); color: var(--text2); font-size: .92rem; }
+footer .obal { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer a { color: var(--text2); }
+footer a:hover { color: var(--zlata); }
+footer a.fb-odkaz, footer a.ig-odkaz { display: inline-flex; align-items: center; gap: 7px; }
+footer a.fb-odkaz svg, footer a.ig-odkaz svg { width: 17px; height: 17px; flex: none; }
+
+/* zvětšený obrázek z galerie */
+#lupa { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(5, 8, 14, .92); padding: 20px; cursor: zoom-out; }
+#lupa.otevrena { display: grid; }
+#lupa img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+
+/* plynulé objevování při posunu */
+.objev { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.objev.videt { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pas, .dolu, .svetylka .zarovka { animation: none; }
+  .objev { opacity: 1; transform: none; transition: none; }
+}
+</style>
+<script data-goatcounter="https://planov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header class="lista" id="lista">
+  <a class="znak" href="/it/"><img src="/assets/icon-192.png" alt="" width="34" height="34">Pláňov</a>
+  <nav>
+    <a class="odkaz" href="#o-hre">Il gioco</a>
+    <a class="odkaz" href="/it/enciclopedia/">Enciclopedia</a>
+    <a class="odkaz" href="/it/guida/">Guida</a>
+    <a class="odkaz" href="/it/novita/">Novità</a>
+    <details class="jazyky">
+      <summary aria-label="Lingua"><img src="/assets/vlajky/it.svg" alt="" width="24" height="16"><span>Italiano</span></summary>
+      <div class="menu">
+        <a href="/" hreflang="cs" lang="cs" onclick="try{localStorage.setItem('planov-lang','cs')}catch(e){}"><img src="/assets/vlajky/cs.svg" alt="" width="24" height="16">Čeština</a>
+        <a href="/sk/" hreflang="sk" lang="sk" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="" width="24" height="16">Slovenčina</a>
+        <a href="/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="" width="24" height="16">English</a>
+        <a href="/de/" hreflang="de" lang="de" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="" width="24" height="16">Deutsch</a>
+        <a href="/pl/" hreflang="pl" lang="pl" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="" width="24" height="16">Polski</a>
+        <a href="/es/" hreflang="es" lang="es" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="" width="24" height="16">Español</a>
+        <a href="/fr/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="" width="24" height="16">Français</a>
+        <a href="/pt/" hreflang="pt" lang="pt" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="" width="24" height="16">Português</a>
+        <a href="/hu/" hreflang="hu" lang="hu" onclick="try{localStorage.setItem('planov-lang','hu')}catch(e){}"><img src="/assets/vlajky/hu.svg" alt="" width="24" height="16">Magyar</a>
+        <a href="/it/" hreflang="it" lang="it" class="aktivni" onclick="try{localStorage.setItem('planov-lang','it')}catch(e){}"><img src="/assets/vlajky/it.svg" alt="" width="24" height="16">Italiano</a>
+        <a href="/fi/" hreflang="fi" lang="fi" onclick="try{localStorage.setItem('planov-lang','fi')}catch(e){}"><img src="/assets/vlajky/fi.svg" alt="" width="24" height="16">Suomi</a>
+        <a href="/sv/" hreflang="sv" lang="sv" onclick="try{localStorage.setItem('planov-lang','sv')}catch(e){}"><img src="/assets/vlajky/sv.svg" alt="" width="24" height="16">Svenska</a>
+        <a href="/uk/" hreflang="uk" lang="uk" onclick="try{localStorage.setItem('planov-lang','uk')}catch(e){}"><img src="/assets/vlajky/uk.svg" alt="" width="24" height="16">Українська</a>
+        <a href="/hr/" hreflang="hr" lang="hr" onclick="try{localStorage.setItem('planov-lang','hr')}catch(e){}"><img src="/assets/vlajky/hr.svg" alt="" width="24" height="16">Hrvatski</a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<main>
+  <!-- ÚVOD -->
+  <section class="uvod">
+    <div class="pozadi">
+      <picture>
+        <source type="image/webp" srcset="/assets/hero-700.webp 700w, /assets/hero-1100.webp 1100w, /assets/hero-1248.webp 1248w" sizes="100vw">
+        <img src="/assets/hero-1248.jpg" alt="Il villaggio natalizio innevato di Pláňov con chiesa, casette e mercatino di Natale" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="svetylka" aria-hidden="true"><svg id="svetylka-svg" preserveAspectRatio="none"></svg></div>
+
+    <div class="obsah">
+      <div class="odpocet" id="odpocet"></div>
+      <h1 class="titul">Pláňov</h1>
+      <p class="podtitul">Un gioco gratuito di costruire un villaggio. Costruisci il tuo villaggio innevato – direttamente nel browser o sul telefono.</p>
+      <div class="tlacitka">
+        <a class="tl tl-hrat" href="/hra/?lang=it">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          GIOCA GRATIS
+        </a>
+        <a class="tl tl-druhe" id="android-tl" href="#jak-zacit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.77 0-3.4.39-4.92 1.06L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          App Android
+        </a>
+      </div>
+      <p class="male">Senza pubblicità · Senza download · 14 lingue · Salvataggi nel cloud</p>
+    </div>
+    <a class="dolu" href="#o-hre" aria-label="Scorri giù"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- O HŘE -->
+  <section id="o-hre">
+    <div class="obal">
+      <div class="nadpis objev">
+        <h2>Il gioco</h2>
+        <p>Una tempesta enorme ha spazzato via tutta la città, abitanti compresi. Tocca a te ricostruire Pláňov – casa dopo casa, strada dopo strada.</p>
+      </div>
+      <div class="karty">
+        <article class="karta objev">
+          <div class="obr"><img src="/assets/radnice.webp" alt="Il municipio di Pláňov" loading="lazy" width="420" height="300"></div>
+          <h3>Costruisci il tuo villaggio</h3>
+          <p>Casette, panetteria, osteria, chiesa, stazione e villa padronale. Oltre 60 edifici e decorazioni, strade, un fiume con ponti e terreno da comprare sempre di più.</p>
+        </article>
+        <article class="karta objev">
+          <div class="obr dva"><img src="/assets/kolacek.webp" alt="L'abitante Mastro Ciambella" loading="lazy"><img src="/assets/jarmila.webp" alt="L'abitante Gina" loading="lazy"></div>
+          <h3>Riporta a casa gli abitanti</h3>
+          <p>I nuovi edifici riportano gli abitanti. Ognuno ha il suo carattere e il suo lavoro – mandali a fare compiti e raccogli le ricompense.</p>
+        </article>
+        <article class="karta objev">
+          <div class="obr"><img src="/assets/hospoda.webp" alt="Osteria della Talpa" loading="lazy"></div>
+          <h3>Amici e visite</h3>
+          <p>Aggiungi gli amici col loro nickname, sbircia nei loro villaggi e guarda di chi è la Pláňov più bella.</p>
+        </article>
+        <article class="karta objev">
+          <div class="obr"><img src="/assets/zamek.webp" alt="Villa padronale" loading="lazy"></div>
+          <h3>Livelli e medaglie</h3>
+          <p>Costruire e lavorare ti dà esperienza. Ogni livello sblocca qualcosa di nuovo – fino al livello 200. E per i tuoi successi raccogli medaglie.</p>
+        </article>
+      </div>
+      <div class="stitky objev">
+        <span class="stitek">🎄 Calendario dell'Avvento</span>
+        <span class="stitek">🍪 Mercatino di Natale</span>
+        <span class="stitek">⛄ Battaglie a palle di neve</span>
+        <span class="stitek">📜 Decine di missioni</span>
+        <span class="stitek">⚽ Stadio di calcio con la tua squadra</span>
+        <span class="stitek">☁️ Il gioco è salvato nel cloud</span>
+        <span class="stitek">🚫 Senza pubblicità</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRUH S BUDOVAMI -->
+  <div class="budovy">
+    <div class="pas" id="pas">
+      <img src="/assets/chaloupka.webp" alt="Casetta" loading="lazy"><img src="/assets/pekarna.webp" alt="Panetteria" loading="lazy">
+      <img src="/assets/vanocni_stromek.webp" alt="Albero di Natale" loading="lazy"><img src="/assets/kostel.webp" alt="Chiesa" loading="lazy">
+      <img src="/assets/svarak.webp" alt="Bancarella di vin brulé" loading="lazy"><img src="/assets/kluziste.webp" alt="Pista di pattinaggio" loading="lazy">
+      <img src="/assets/stadion.webp" alt="Stadio di calcio" loading="lazy"><img src="/assets/darky.webp" alt="Regali di Natale" loading="lazy">
+    </div>
+  </div>
+
+  <!-- GALERIE (screenshoty) -->
+  <section id="galerie">
+    <div class="obal">
+      <div class="nadpis objev">
+        <h2>Com'è fatto</h2>
+        <p>Qualche sguardo su Pláňov. Tocca un'immagine per ingrandirla.</p>
+      </div>
+      <div class="galerie objev" id="galerie-mrizka"></div>
+    </div>
+  </section>
+
+  <!-- STAROSTA -->
+  <section>
+    <div class="obal">
+      <div class="starosta objev">
+        <img src="/assets/bohous.webp" alt="Il sindaco Beppe Zuccone" loading="lazy">
+        <div class="bublina">
+          «Ciao, sono <b>Beppe Zuccone, il sindaco di Pláňov</b>! La tempesta si è portata via tutta la nostra città. Mi aiuti a ricostruirla? Tranquillo, all'inizio ti mostro tutto io.»
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAK ZAČÍT -->
+  <section id="jak-zacit">
+    <div class="obal">
+      <div class="nadpis objev">
+        <h2>Come iniziare</h2>
+        <p>Niente da scaricare e niente da pagare. Basta un browser sul computer o sul telefono.</p>
+      </div>
+      <div class="kroky">
+        <div class="krok objev">
+          <h3>Clicca su GIOCA</h3>
+          <p>Il gioco si carica direttamente nel browser – Chrome, Safari, Edge o Firefox.</p>
+        </div>
+        <div class="krok objev">
+          <h3>Crea un account</h3>
+          <p>Scegli nickname e password. Il tuo villaggio è salvato, quindi puoi passare dal telefono al computer.</p>
+        </div>
+        <div class="krok objev">
+          <h3>Aggiungilo alla schermata Home</h3>
+          <p>Su iPhone in Safari: <b>Condividi → Aggiungi alla schermata Home</b>. Su Android in Chrome: <b>⋮ → Aggiungi a schermata Home</b>. Pláňov si apre poi come un'app.</p>
+        </div>
+        <div class="krok objev" id="android">
+          <h3>Oppure l'app Android</h3>
+          <p id="android-text">Vuoi l'app Android? Basta chiederla all'autore del gioco.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVINKY -->
+  <section id="novinky">
+    <div class="obal">
+      <div class="nadpis objev"><h2>Novità</h2></div>
+      <div class="novinky">
+        <div class="novinka objev">
+          <div class="verze">0.15</div>
+          <ul>
+            <li>Il gioco è in ceco, slovacco, inglese e tedesco</li>
+            <li>Nuova valuta Coin e app Android da scaricare</li>
+            <li>Il sindaco Beppe accompagna i nuovi giocatori (l'aiuto è anche nelle Impostazioni)</li>
+            <li>Sentieri, strade e fiume si posano in fila con le frecce</li>
+          </ul>
+        </div>
+        <div class="novinka objev">
+          <div class="verze">0.14</div>
+          <ul>
+            <li>Sul telefono risparmia batteria e va più fluido</li>
+            <li>Nuovo indirizzo planov.cz e nuova schermata di caricamento</li>
+          </ul>
+        </div>
+        <div class="novinka objev">
+          <div class="verze">0.13</div>
+          <ul>
+            <li>Finestre di legno più belle, negozio con carte verdi e rosse</li>
+            <li>Caserma dei pompieri e municipio corretti</li>
+          </ul>
+        </div>
+      </div>
+      <p class="vse objev"><a href="/it/novita/">Tutte le novità →</a></p>
+    </div>
+  </section>
+
+  <!-- PROČ PLÁŇOV (texty pro vyhledávače) -->
+  <section id="proc">
+    <div class="obal">
+      <div class="nadpis objev">
+        <h2>Un gioco online gratis senza download</h2>
+      </div>
+      <div class="texty objev">
+        <div>
+          <h3>Un gioco di costruzione nel browser</h3>
+          <p>Pláňov è un gioco online gratuito che avvii direttamente nel browser – senza download né installazione. Qui la costruzione della città inizia con una piccola casetta e finisce con un villaggio pieno di case, negozi, una chiesa, una stazione e una villa. Costruisci il tuo villaggio online in Chrome, Safari, Edge o Firefox.</p>
+        </div>
+        <div>
+          <h3>Un gioco rilassante per telefono e PC</h3>
+          <p>Non devi giocare per ore. Manda un abitante a lavorare, raccogli i soldi dalle case e torna più tardi – il villaggio intanto cresce. I progressi sono salvati nel cloud, quindi puoi passare dal telefono al computer.</p>
+        </div>
+        <div>
+          <h3>Un gioco con fascino ceco</h3>
+          <p>L'Osteria della Talpa, una panetteria, i pompieri, il calcio con la tua squadra e il Natale con il calendario dell'Avvento. Pláňov è un gioco per browser di un autore ceco – giocabile in italiano e in altre 13 lingue.</p>
+        </div>
+      </div>
+      <p class="vse objev">Trovi tutti gli edifici e gli abitanti nell'<a href="/it/enciclopedia/">enciclopedia</a> e i consigli per iniziare nella <a href="/it/guida/">guida</a>.</p>
+    </div>
+  </section>
+
+  <!-- ZÁVĚR -->
+  <section class="zaver">
+    <div class="obal objev">
+      <h2>Pláňov aspetta il suo sindaco</h2>
+      <p>Costruisci il villaggio che vuoi. Gratis, subito.</p>
+      <a class="tl tl-hrat" href="/hra/?lang=it">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        GIOCA GRATIS
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="obal">
+    <div>© <span id="rok">2026</span> Pláňov · Creato da <b>Aleš Jaroš</b></div>
+    <nav>
+      <a href="/hra/?lang=it">Gioca</a>
+      <a href="/it/enciclopedia/">Enciclopedia</a>
+      <a href="/it/guida/">Guida</a>
+      <a href="/it/novita/">Novità</a>
+      <a href="/it/condizioni.html">Condizioni d'uso</a>
+      <a href="/it/privacy.html">Privacy</a>
+      <a href="/it/elimina-account.html">Elimina account</a>
+      <a href="https://vapik.itch.io/planov" rel="noopener">Pláňov su itch.io</a>
+      <a class="fb-odkaz" href="https://facebook.com/planovgame" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Seguici su Facebook</a>
+      <a class="ig-odkaz" href="https://instagram.com/planovgame" target="_blank" rel="noopener noreferrer" aria-label="Seguici su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Seguici su Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<canvas id="snih" aria-hidden="true"></canvas>
+<div id="lupa" role="dialog" aria-label="Immagine ingrandita"><img alt=""></div>
+
+<script>
+// ===== NASTAVENÍ STRÁNKY (tady se dá snadno něco změnit) =====
+// Odkaz na stažení aplikace pro Android. Prázdné = tlačítko vede na „Jak začít“.
+var ANDROID_ODKAZ = '/planov.apk';
+// Screenshoty do galerie: ve složce /assets/screeny/ je NAZEV.webp (velký) a NAZEV-nahled.webp (malý)
+var SCREENY = [
+  {soubor: 'vesnice', popis: 'Tutto il villaggio innevato di Pláňov con fiume, stadio e mercatino di Natale'},
+  {soubor: 'ulice', popis: 'Una via di Pláňov con la panetteria, l’osteria e gli abitanti'},
+  {soubor: 'obchod', popis: 'Il negozio degli edifici'},
+  {soubor: 'obyvatel', popis: 'Il postino Brezza sceglie un lavoro'},
+  {soubor: 'navsteva', popis: 'In visita al villaggio di un amico'},
+  {soubor: 'odznaky', popis: 'Medaglie per i successi'}
+];
+// =============================================================
+
+(function () {
+  // rok v patičce
+  document.getElementById('rok').textContent = new Date().getFullYear();
+
+  // odkaz na Android
+  if (ANDROID_ODKAZ) {
+    document.getElementById('android-tl').href = ANDROID_ODKAZ;
+    document.getElementById('android-text').innerHTML = 'Scarica l’app: <a href="' + ANDROID_ODKAZ + '">planov.apk</a>. Durante l’installazione consenti l’installazione da questa fonte.';
+  }
+
+  // galerie
+  var g = document.getElementById('galerie-mrizka');
+  SCREENY.forEach(function (s) {
+    var a = document.createElement('a');
+    a.href = '/assets/screeny/' + s.soubor + '.webp';
+    a.innerHTML = '<img loading="lazy" width="800" height="450" src="/assets/screeny/' + s.soubor + '-nahled.webp" alt="' + (s.popis || 'Screenshot di Pláňov') + '">';
+    g.appendChild(a);
+  });
+  if (!SCREENY.length) document.getElementById('galerie').style.display = 'none';
+  var lupa = document.getElementById('lupa');
+  g.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    lupa.querySelector('img').src = a.href;
+    lupa.classList.add('otevrena');
+  });
+  lupa.addEventListener('click', function () { lupa.classList.remove('otevrena'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lupa.classList.remove('otevrena'); });
+
+  // průhledná lišta nahoře, po posunu tmavá
+  var lista = document.getElementById('lista');
+  var naScroll = function () { lista.classList.toggle('pevna', window.scrollY > 40); };
+  window.addEventListener('scroll', naScroll, { passive: true });
+  naScroll();
+
+  // plynulé objevování sekcí
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (zaznamy) {
+      zaznamy.forEach(function (z) { if (z.isIntersecting) { z.target.classList.add('videt'); io.unobserve(z.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.objev').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.objev').forEach(function (el) { el.classList.add('videt'); });
+  }
+
+  // nekonečný pruh budov (zdvojení obrázků)
+  var pas = document.getElementById('pas');
+  pas.innerHTML += pas.innerHTML;
+
+  var vanoce = document.documentElement.classList.contains('vanoce');
+  if (!vanoce) return;
+
+  // odpočet do Štědrého dne
+  var dnes = new Date(); dnes.setHours(0, 0, 0, 0);
+  var stedry = new Date(dnes.getFullYear(), 11, 24);
+  if (dnes.getMonth() === 0) stedry = new Date(dnes.getFullYear() - 1, 11, 24);
+  var dni = Math.round((stedry - dnes) / 86400000);
+  var od = document.getElementById('odpocet');
+  if (dni === 1) od.textContent = '🎄 Domani è la Vigilia di Natale!';
+  else if (dni > 0) od.textContent = '🎄 Mancano ' + dni + ' giorni alla Vigilia';
+  else if (dni >= -2) od.textContent = '🎁 Buon Natale!';
+  else od.textContent = '✨ Felice anno nuovo!';
+
+  // světýlka
+  var svg = document.getElementById('svetylka-svg');
+  var kresli = function () {
+    var w = svg.clientWidth || window.innerWidth, n = Math.max(8, Math.round(w / 70));
+    var barvy = ['#ff4d4d', '#ffd65a', '#5cc26a', '#4da3ff', '#ff8ad8'];
+    var s = '<path d="M0 6 ' ;
+    for (var i = 0; i <= n; i++) { var x = (i + 0.5) * w / n; s += 'Q' + (x - w / n / 2) + ' 22 ' + x + ' 6 '; }
+    s += '" fill="none" stroke="#2b1d10" stroke-width="2"/>';
+    var z = '';
+    for (var j = 0; j < n; j++) {
+      var cx = (j + 0.5) * w / n;
+      z += '<ellipse class="zarovka" cx="' + cx + '" cy="21" rx="5" ry="8" fill="' + barvy[j % barvy.length] + '" style="filter:drop-shadow(0 0 6px ' + barvy[j % barvy.length] + ')"/>';
+    }
+    svg.setAttribute('viewBox', '0 0 ' + w + ' 40');
+    svg.innerHTML = s + z;
+  };
+  kresli();
+  window.addEventListener('resize', kresli);
+
+  // padající sníh (šetrně: méně vloček na mobilu, pauza na pozadí)
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('snih'), ctx = c.getContext('2d'), vlocky = [], W = 0, H = 0, dpr = 1;
+  var velikost = function () {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var pocet = Math.round(Math.min(110, W * H / 14000));
+    while (vlocky.length < pocet) vlocky.push(nova(true));
+    vlocky.length = pocet;
+  };
+  var nova = function (kdekoli) {
+    return { x: Math.random() * W, y: kdekoli ? Math.random() * H : -10, r: 1 + Math.random() * 2.6, v: 0.4 + Math.random() * 1.1, f: Math.random() * 6.28, a: 0.5 + Math.random() * 0.5 };
+  };
+  velikost();
+  window.addEventListener('resize', velikost);
+  var posledni = 0;
+  var krok = function (t) {
+    if (document.hidden) { requestAnimationFrame(krok); return; }
+    var dt = Math.min(3, (t - posledni) / 16.7 || 1); posledni = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < vlocky.length; i++) {
+      var v = vlocky[i];
+      v.y += v.v * dt; v.f += 0.01 * dt; v.x += Math.sin(v.f) * 0.4 * dt;
+      if (v.y > H + 10) { vlocky[i] = nova(false); continue; }
+      ctx.globalAlpha = v.a; ctx.beginPath(); ctx.arc(v.x, v.y, v.r, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+    requestAnimationFrame(krok);
+  };
+  requestAnimationFrame(krok);
+})();
+</script>
+</body>
+</html>

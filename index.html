@@ -14,6 +14,12 @@
 <link rel="alternate" hreflang="es" href="https://planov.cz/es/">
 <link rel="alternate" hreflang="fr" href="https://planov.cz/fr/">
 <link rel="alternate" hreflang="pt" href="https://planov.cz/pt/">
+<link rel="alternate" hreflang="hu" href="https://planov.cz/hu/">
+<link rel="alternate" hreflang="it" href="https://planov.cz/it/">
+<link rel="alternate" hreflang="fi" href="https://planov.cz/fi/">
+<link rel="alternate" hreflang="sv" href="https://planov.cz/sv/">
+<link rel="alternate" hreflang="uk" href="https://planov.cz/uk/">
+<link rel="alternate" hreflang="hr" href="https://planov.cz/hr/">
 <link rel="alternate" hreflang="x-default" href="https://planov.cz/en/">
 <meta name="theme-color" content="#152033">
 <meta name="author" content="Aleš Jaroš">
@@ -53,7 +59,7 @@
       var s = localStorage.getItem('planov-lang');
       if (L === 'cs' && !s && !/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) {
         var b = (navigator.language || '').slice(0, 2).toLowerCase();
-        var cil = b === 'cs' ? '' : ({ sk: '/sk/', de: '/de/', pl: '/pl/', es: '/es/', fr: '/fr/', pt: '/pt/' }[b] || '/en/');
+        var cil = b === 'cs' ? '' : ({ sk: '/sk/', de: '/de/', pl: '/pl/', es: '/es/', fr: '/fr/', pt: '/pt/', hu: '/hu/', it: '/it/', fi: '/fi/', sv: '/sv/', uk: '/uk/', hr: '/hr/' }[b] || '/en/');
         if (cil) { location.replace(cil + location.hash); return; }
       }
       localStorage.setItem('planov-lang', L);
@@ -69,7 +75,7 @@
   "url": "https://planov.cz/",
   "image": "https://planov.cz/assets/og.jpg",
   "description": "Česká budovatelská hra zdarma v prohlížeči i na mobilu. Postav si vlastní vesničku, plň úkoly a navštěvuj přátele.",
-  "inLanguage": ["cs", "sk", "en", "de", "pl", "es", "fr", "pt"],
+  "inLanguage": ["cs", "sk", "en", "de", "pl", "es", "fr", "pt", "hu", "it", "fi", "sv", "uk", "hr"],
   "genre": ["Budovatelská hra", "Strategie", "Simulace", "Casual"],
   "gamePlatform": ["Webový prohlížeč", "Android"],
   "applicationCategory": "Game",
@@ -130,13 +136,17 @@ h1, h2, h3 { font-family: 'Lora', Georgia, serif; line-height: 1.15; margin: 0 0
 .lista nav a:hover { opacity: 1; color: var(--zlata); }
 @media (max-width: 860px) { .lista nav a.odkaz { display: none; } }
 
-.jazyky { display: flex; gap: 8px; align-items: center; margin-left: 6px; }
-.jazyky a { display: block; line-height: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.45); opacity: .7; transition: opacity .15s, transform .15s; }
-.jazyky a:hover { opacity: 1; transform: translateY(-1px); }
-.jazyky a.aktivni { opacity: 1; outline: 2px solid var(--zlata); outline-offset: 1px; }
-.jazyky img { width: 30px; height: 20px; display: block; }
-@media (max-width: 1060px) { .jazyky img { width: 26px; height: 17px; } .jazyky { gap: 6px; } }
-@media (max-width: 600px) { .jazyky { display: grid; grid-template-columns: repeat(4, 22px); gap: 5px 6px; } .jazyky img { width: 22px; height: 15px; } }
+.jazyky { position: relative; margin-left: 6px; }
+.jazyky > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: .92rem; white-space: nowrap; user-select: none; }
+.jazyky > summary::-webkit-details-marker { display: none; }
+.jazyky > summary:hover { background: rgba(255,255,255,.16); }
+.jazyky > summary::after { content: '▾'; opacity: .8; }
+.jazyky img { width: 24px; height: 16px; display: block; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+.jazyky .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 2px; padding: 8px; border-radius: 12px; background: #1d2433; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.jazyky .menu a { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px; color: #e8ecf3; text-decoration: none; font-size: .92rem; white-space: nowrap; }
+.jazyky .menu a:hover { background: rgba(255,255,255,.08); color: var(--zlata); }
+.jazyky .menu a.aktivni { background: rgba(255,210,90,.14); color: var(--zlata); }
+@media (max-width: 600px) { .jazyky > summary span { display: none; } .jazyky .menu { grid-template-columns: 1fr 1fr; width: min(94vw, 360px); } .jazyky .menu a { font-size: .85rem; padding: 6px 8px; gap: 7px; } }
 
 /* ---------- tlačítka ---------- */
 .tl {
@@ -315,16 +325,25 @@ footer a.fb-odkaz svg, footer a.ig-odkaz svg { width: 17px; height: 17px; flex: 
     <a class="odkaz" href="/encyklopedie/">Encyklopedie</a>
     <a class="odkaz" href="/navod/">Návod</a>
     <a class="odkaz" href="/novinky/">Novinky</a>
-    <div class="jazyky">
-      <a href="/" hreflang="cs" lang="cs" class="aktivni" title="Čeština" onclick="try{localStorage.setItem('planov-lang','cs')}catch(e){}"><img src="/assets/vlajky/cs.svg" alt="Čeština" width="30" height="20"></a>
-      <a href="/sk/" hreflang="sk" lang="sk" title="Slovenčina" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="Slovenčina" width="30" height="20"></a>
-      <a href="/en/" hreflang="en" lang="en" title="English" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="English" width="30" height="20"></a>
-      <a href="/de/" hreflang="de" lang="de" title="Deutsch" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="Deutsch" width="30" height="20"></a>
-      <a href="/pl/" hreflang="pl" lang="pl" title="Polski" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="Polski" width="30" height="20"></a>
-      <a href="/es/" hreflang="es" lang="es" title="Español" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="Español" width="30" height="20"></a>
-      <a href="/fr/" hreflang="fr" lang="fr" title="Français" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="Français" width="30" height="20"></a>
-      <a href="/pt/" hreflang="pt" lang="pt" title="Português" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="Português" width="30" height="20"></a>
-    </div>
+    <details class="jazyky">
+      <summary aria-label="Jazyk"><img src="/assets/vlajky/cs.svg" alt="" width="24" height="16"><span>Čeština</span></summary>
+      <div class="menu">
+        <a href="/" hreflang="cs" lang="cs" class="aktivni" onclick="try{localStorage.setItem('planov-lang','cs')}catch(e){}"><img src="/assets/vlajky/cs.svg" alt="" width="24" height="16">Čeština</a>
+        <a href="/sk/" hreflang="sk" lang="sk" onclick="try{localStorage.setItem('planov-lang','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="" width="24" height="16">Slovenčina</a>
+        <a href="/en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('planov-lang','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="" width="24" height="16">English</a>
+        <a href="/de/" hreflang="de" lang="de" onclick="try{localStorage.setItem('planov-lang','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="" width="24" height="16">Deutsch</a>
+        <a href="/pl/" hreflang="pl" lang="pl" onclick="try{localStorage.setItem('planov-lang','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="" width="24" height="16">Polski</a>
+        <a href="/es/" hreflang="es" lang="es" onclick="try{localStorage.setItem('planov-lang','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="" width="24" height="16">Español</a>
+        <a href="/fr/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('planov-lang','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="" width="24" height="16">Français</a>
+        <a href="/pt/" hreflang="pt" lang="pt" onclick="try{localStorage.setItem('planov-lang','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="" width="24" height="16">Português</a>
+        <a href="/hu/" hreflang="hu" lang="hu" onclick="try{localStorage.setItem('planov-lang','hu')}catch(e){}"><img src="/assets/vlajky/hu.svg" alt="" width="24" height="16">Magyar</a>
+        <a href="/it/" hreflang="it" lang="it" onclick="try{localStorage.setItem('planov-lang','it')}catch(e){}"><img src="/assets/vlajky/it.svg" alt="" width="24" height="16">Italiano</a>
+        <a href="/fi/" hreflang="fi" lang="fi" onclick="try{localStorage.setItem('planov-lang','fi')}catch(e){}"><img src="/assets/vlajky/fi.svg" alt="" width="24" height="16">Suomi</a>
+        <a href="/sv/" hreflang="sv" lang="sv" onclick="try{localStorage.setItem('planov-lang','sv')}catch(e){}"><img src="/assets/vlajky/sv.svg" alt="" width="24" height="16">Svenska</a>
+        <a href="/uk/" hreflang="uk" lang="uk" onclick="try{localStorage.setItem('planov-lang','uk')}catch(e){}"><img src="/assets/vlajky/uk.svg" alt="" width="24" height="16">Українська</a>
+        <a href="/hr/" hreflang="hr" lang="hr" onclick="try{localStorage.setItem('planov-lang','hr')}catch(e){}"><img src="/assets/vlajky/hr.svg" alt="" width="24" height="16">Hrvatski</a>
+      </div>
+    </details>
   </nav>
 </header>
 
@@ -510,7 +529,7 @@ footer a.fb-odkaz svg, footer a.ig-odkaz svg { width: 17px; height: 17px; flex: 
         </div>
         <div>
           <h3>Česká hra s českou atmosférou</h3>
-          <p>Hospoda U Krtka, pekárna, hasičárna, fotbal s vlastním týmem a Vánoce s adventním kalendářem. Pláňov je česká hra v prohlížeči od českého autora – a hrát ji můžeš i slovensky, anglicky, německy, polsky, španělsky, francouzsky a portugalsky.</p>
+          <p>Hospoda U Krtka, pekárna, hasičárna, fotbal s vlastním týmem a Vánoce s adventním kalendářem. Pláňov je česká hra v prohlížeči od českého autora – a hrát ji můžeš i v dalších 13 jazycích.</p>
         </div>
       </div>
       <p class="vse objev">Všechny budovy a obyvatele najdeš v <a href="/encyklopedie/">encyklopedii</a>, tipy pro začátečníky v <a href="/navod/">návodu</a>.</p>
