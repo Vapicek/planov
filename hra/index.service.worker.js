@@ -8,6 +8,10 @@ const CACHE_VERSION = '1797153415|45331635';
 /** @type {string} */
 const CACHE_PREFIX = 'Planov-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
+// PLANOV_ENGINE_CACHE: trvalá mezipaměť jádra Godotu (mění se jen s verzí Godotu)
+const ENGINE_PREFIX = 'Planov-engine-';
+const ENGINE_CACHE = ENGINE_PREFIX + '018021a21ce1';
+const ENGINE_FILES = ['index.wasm', 'index.js', 'index.audio.worklet.js', 'index.audio.position.worklet.js'];
 /** @type {string} */
 const OFFLINE_URL = 'index.offline.html';
 /** @type {boolean} */
@@ -29,7 +33,7 @@ self.addEventListener('activate', (event) => {
 	event.waitUntil(caches.keys().then(
 		function (keys) {
 			// Remove old caches.
-			return Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key)));
+			return Promise.all(keys.filter((key) => (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) || (key.startsWith(ENGINE_PREFIX) && key !== ENGINE_CACHE)).map((key) => caches.delete(key)));
 		}
 	).then(function () {
 		// Enable navigation preload if available.
@@ -101,6 +105,24 @@ self.addEventListener(
 		const base = referrer.slice(0, referrer.lastIndexOf('/') + 1);
 		const local = url.startsWith(base) ? url.replace(base, '') : '';
 		const isCacheable = FULL_CACHE.some((v) => v === local) || (base === referrer && base.endsWith(CACHED_FILES[0]));
+		if (ENGINE_FILES.includes(local)) {
+			// PLANOV_ENGINE_CACHE: jádro nejdřív z trvalé mezipaměti, ze sítě jen poprvé
+			event.respondWith((async () => {
+				const ec = await caches.open(ENGINE_CACHE);
+				let r = await ec.match(event.request);
+				if (r == null) {
+					r = await self.fetch(event.request);
+					if (r.ok) {
+						await ec.put(event.request, r.clone());
+					}
+				}
+				if (ENSURE_CROSSORIGIN_ISOLATION_HEADERS) {
+					r = ensureCrossOriginIsolationHeaders(r);
+				}
+				return r;
+			})());
+			return;
+		}
 		if (isNavigate || isCacheable) {
 			// PLANOV_NETWORK_FIRST: vždy nejnovější verze ze sítě, mezipaměť jen bez internetu
 			event.respondWith((async () => {
