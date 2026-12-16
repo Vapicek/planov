@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797420028|26812830';
+const CACHE_VERSION = '1797445384|122934908';
 /** @type {string} */
 const CACHE_PREFIX = 'Planov-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
