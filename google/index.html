@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pláňov – přihlášení přes Google</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #1d2b45; color: #fff7e8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .box { max-width: 420px; margin: 24px; padding: 32px 28px; background: #3a2617; border: 6px solid #b98a52;
+         border-radius: 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  h1 { margin: 0 0 12px; color: #f5c542; font-size: 26px; }
+  p { font-size: 18px; line-height: 1.5; margin: 8px 0; }
+  .err { color: #ffb0a0; }
+</style>
+</head>
+<body>
+<div class="box"><h1 id="t">Pláňov</h1><p id="m">…</p></div>
+<script>
+(function () {
+  var SB = 'https://msywxxdwklfbpvvaaibo.supabase.co';
+  var KEY = 'sb_publishable_JzxYQgbD9EfvKp7egO6qHQ_twTfVZsl';   // veřejný klíč (stejný jako ve hře)
+  var L = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var TX = {
+    cs: ['Přihlašuji přes Google…', 'Přihlášení hotovo!', 'Vrať se do aplikace Pláňov, přihlásí se sama. Tuhle stránku můžeš zavřít.', 'Přihlášení se nepovedlo', 'Zkus to ve hře znovu.'],
+    sk: ['Prihlasujem cez Google…', 'Prihlásenie hotové!', 'Vráť sa do aplikácie Pláňov, prihlási sa sama. Túto stránku môžeš zavrieť.', 'Prihlásenie sa nepodarilo', 'Skús to v hre znova.'],
+    de: ['Anmeldung über Google…', 'Anmeldung fertig!', 'Kehre zur App Planov zurück, sie meldet sich selbst an. Diese Seite kannst du schließen.', 'Anmeldung fehlgeschlagen', 'Versuche es im Spiel noch einmal.'],
+    pl: ['Logowanie przez Google…', 'Zalogowano!', 'Wróć do aplikacji Planov, zaloguje się sama. Tę stronę możesz zamknąć.', 'Logowanie nie powiodło się', 'Spróbuj ponownie w grze.'],
+    en: ['Signing in with Google…', 'Signed in!', 'Go back to the Planov app, it will sign in by itself. You can close this page.', 'Sign-in failed', 'Please try again in the game.']
+  };
+  var T = TX[L] || TX.en;
+  var title = document.getElementById('t'), msg = document.getElementById('m');
+  function fail() { title.textContent = T[3]; msg.textContent = T[4]; msg.className = 'err'; }
+  var q = new URLSearchParams(location.search);
+  var k = q.get('k') || '', web = q.get('w') === '1';
+  if (!/^[A-Za-z0-9]{32,64}$/.test(k)) { fail(); return; }
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (h.get('error') || h.get('error_description') || q.get('error')) { fail(); return; }
+  msg.textContent = T[0];
+  if (!h.get('access_token')) {
+    // 1. krok: odejít na Google (přes Supabase) a vrátit se sem s přihlášením
+    var back = location.origin + location.pathname + '?k=' + k + (web ? '&w=1' : '');
+    location.replace(SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back));
+    return;
+  }
+  // 2. krok: přihlášení předat hře pod jednorázovým klíčem
+  var at = h.get('access_token'), rt = h.get('refresh_token');
+  history.replaceState(null, '', location.pathname);   // klíče pryč z adresy
+  fetch(SB + '/rest/v1/rpc/google_relay_put', {
+    method: 'POST',
+    headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + at, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_key: k, p_refresh: rt })
+  }).then(function (r) {
+    if (!r.ok) { fail(); return; }
+    if (web) { location.replace('/hra/?gk=' + k); return; }
+    title.textContent = T[1]; msg.textContent = T[2];
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>
