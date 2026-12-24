@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="uk" href="https://planov.cz/uk/novyny/">
 <link rel="alternate" hreflang="hr" href="https://planov.cz/hr/novosti/">
 <link rel="alternate" hreflang="x-default" href="https://planov.cz/en/news/">
-<meta name="theme-color" content="#152033">
+<meta name="theme-color" content="#ecf3fd">
 <meta name="author" content="Aleš Jaroš">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Planov">
@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://planov.cz/hr/novosti/">
 <meta property="og:title" content="Novosti u Planovu – što je novo u igri">
 <meta property="og:description" content="Sva ažuriranja i novosti besplatne igre gradnje sela Planov. Što je donijela svaka verzija.">
-<meta property="og:image" content="https://planov.cz/assets/og.jpg">
+<meta property="og:image" content="https://planov.cz/assets/ves/og-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
@@ -254,377 +254,44 @@
  ]
 }
 </script>
-<style>
-@font-face { font-family: 'Lora'; src: url('/assets/lora.woff') format('woff'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-400.woff') format('woff'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-500.woff') format('woff'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-700.woff') format('woff'); font-weight: 700; font-display: swap; }
-
-:root {
-  --noc: #101826;
-  --noc2: #152033;
-  --karta: #1c2a40;
-  --drevo: #6b4425;
-  --drevo-svetle: #9a6a3e;
-  --zlata: #ffd65a;
-  --zlata-tmava: #c98b1c;
-  --zelena: #5cc26a;
-  --zelena-tmava: #2e7d3c;
-  --cervena: #c0392b;
-  --text: #f4efe6;
-  --text2: #c9c2b4;
-  --stin: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --r: 18px;
-  --max: 1180px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--noc); color: var(--text);
-  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 17px; line-height: 1.6;
-}
-img { max-width: 100%; display: block; }
-a { color: var(--zlata); }
-h1, h2, h3 { font-family: 'Lora', Georgia, serif; line-height: 1.15; margin: 0 0 .5em; }
-.obal { width: min(var(--max), 100% - 40px); margin-inline: auto; }
-
-/* ---------- horní lišta ---------- */
-.lista {
-  position: fixed; inset: 0 0 auto 0; z-index: 30;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px max(20px, env(safe-area-inset-left)) 12px max(20px, env(safe-area-inset-right));
-  transition: background .3s, box-shadow .3s;
-}
-.vanoce .lista:not(.pevna) { padding-top: 34px; }
-.lista.pevna { background: rgba(16, 24, 38, 0.92); box-shadow: 0 2px 18px rgba(0,0,0,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.lista .znak { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--zlata); font-family: 'Lora', serif; font-weight: 700; font-size: 1.35rem; }
-.lista .znak img { width: 34px; height: 34px; border-radius: 9px; }
-.lista nav { display: flex; align-items: center; gap: 20px; }
-.lista nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: .95rem; opacity: .9; }
-.lista nav a:hover { opacity: 1; color: var(--zlata); }
-@media (max-width: 860px) { .lista nav a.odkaz { display: none; } }
-
-/* ---------- tlačítka ---------- */
-.tl {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 16px 34px; border-radius: 999px; border: 0; cursor: pointer;
-  font: 700 1.1rem/1 'Poppins', sans-serif; text-decoration: none; letter-spacing: .02em;
-  transition: transform .15s, box-shadow .15s, filter .15s;
-}
-.tl:hover { transform: translateY(-2px); filter: brightness(1.06); }
-.tl:active { transform: translateY(1px); }
-.tl-hrat { color: #fff; background: linear-gradient(#6fd67d, var(--zelena-tmava)); box-shadow: 0 6px 0 #1f5a2a, 0 12px 28px rgba(0,0,0,.45); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-.tl-hrat:hover { box-shadow: 0 8px 0 #1f5a2a, 0 16px 32px rgba(0,0,0,.5); }
-.tl-druhe { color: var(--text); background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.tl svg { width: 1.2em; height: 1.2em; flex: none; }
-
-/* ---------- úvod přes celou obrazovku ---------- */
-.uvod {
-  position: relative; min-height: 100vh; min-height: 100svh;
-  display: grid; place-items: center; text-align: center; overflow: hidden;
-  padding: 110px 20px 90px;
-}
-.uvod picture, .uvod .pozadi { position: absolute; inset: 0; }
-.uvod .pozadi img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-.uvod::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse at center, rgba(16,24,38,.25) 0%, rgba(16,24,38,.6) 70%),
-    linear-gradient(to bottom, rgba(16,24,38,.55) 0%, rgba(16,24,38,0) 30%, rgba(16,24,38,0) 60%, var(--noc) 100%);
-}
-.uvod .obsah { position: relative; z-index: 2; max-width: 820px; }
-.titul {
-  font-size: clamp(3.6rem, 13vw, 8.5rem); font-weight: 700; letter-spacing: .02em; margin: 0;
-  color: var(--zlata);
-  text-shadow: 0 3px 0 #7a4a12, 0 6px 0 #4a2a08, 0 12px 30px rgba(0,0,0,.6);
-}
-.podtitul { font-size: clamp(1.1rem, 2.6vw, 1.55rem); font-weight: 500; margin: .3em auto 1.6em; max-width: 30em; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
-.tlacitka { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-.male { margin-top: 18px; font-size: .92rem; color: var(--text2); text-shadow: 0 1px 6px rgba(0,0,0,.9); }
-.odpocet {
-  display: none; margin: 0 auto 22px; padding: 8px 18px; width: fit-content; border-radius: 999px;
-  background: rgba(192, 57, 43, .85); color: #fff; font-weight: 700; font-size: .98rem; box-shadow: var(--stin);
-}
-.vanoce .odpocet { display: block; }
-.dolu { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); color: var(--text); opacity: .75; animation: houpani 2s ease-in-out infinite; }
-.dolu svg { width: 34px; height: 34px; }
-@keyframes houpani { 50% { transform: translate(-50%, 8px); } }
-@media (max-width: 560px) {
-  .tlacitka { flex-direction: column; align-items: stretch; }
-  .tl { width: 100%; }
-}
-
-/* ---------- vánoční světýlka a sníh ---------- */
-.svetylka { display: none; position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 40px; pointer-events: none; }
-.vanoce .svetylka { display: block; }
-.svetylka svg { width: 100%; height: 100%; }
-.svetylka .zarovka { animation: blik 1.6s ease-in-out infinite; }
-.svetylka .zarovka:nth-child(3n) { animation-delay: .5s; }
-.svetylka .zarovka:nth-child(3n+1) { animation-delay: 1s; }
-@keyframes blik { 50% { opacity: .35; } }
-#snih { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: none; }
-.vanoce #snih { display: block; }
-
-/* ---------- sekce ---------- */
-section { padding: 90px 0; }
-.nadpis { text-align: center; margin-bottom: 46px; }
-.nadpis h2 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--zlata); }
-.nadpis p { color: var(--text2); max-width: 40em; margin: 0 auto; }
-
-.karty { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
-.karta {
-  background: linear-gradient(180deg, #22324c, var(--karta)); border-radius: var(--r);
-  padding: 26px 24px 28px; box-shadow: var(--stin); border: 1px solid rgba(255,255,255,.06);
-  display: flex; flex-direction: column; transition: transform .2s;
-}
-.karta:hover { transform: translateY(-4px); }
-.karta .obr { height: 170px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 18px; }
-.karta .obr img { max-height: 170px; width: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.4)); }
-.karta .obr.dva img { max-height: 150px; }
-.karta .obr.dva img + img { margin-left: -24px; }
-.karta h3 { font-size: 1.4rem; color: var(--text); }
-.karta p { margin: 0; color: var(--text2); font-size: .98rem; }
-
-.stitky { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 44px; }
-.stitek { padding: 9px 18px; border-radius: 999px; background: rgba(255, 214, 90, .1); border: 1px solid rgba(255, 214, 90, .35); color: var(--zlata); font-weight: 500; font-size: .95rem; }
-
-/* pruh s budovami */
-.budovy { background: linear-gradient(180deg, var(--noc), #18253b 50%, var(--noc)); overflow: hidden; }
-.pas { display: flex; gap: 34px; align-items: flex-end; width: max-content; animation: jizda 60s linear infinite; padding: 10px 0 20px; }
-.pas img { height: 150px; width: auto; filter: drop-shadow(0 10px 10px rgba(0,0,0,.45)); }
-.budovy:hover .pas { animation-play-state: paused; }
-@keyframes jizda { to { transform: translateX(-50%); } }
-
-/* galerie */
-.galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-.galerie a { display: block; border-radius: 14px; overflow: hidden; box-shadow: var(--stin); aspect-ratio: 16 / 9; background: var(--karta); cursor: zoom-in; }
-.galerie img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
-.galerie a:hover img { transform: scale(1.04); }
-.galerie:empty { display: none; }
-
-/* jak začít */
-.kroky { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; counter-reset: krok; }
-.krok { position: relative; padding: 30px 24px 26px 24px; border-radius: var(--r); background: rgba(255,255,255,.04); border: 1px dashed rgba(255,255,255,.18); }
-.krok::before {
-  counter-increment: krok; content: counter(krok);
-  position: absolute; top: -20px; left: 22px; width: 42px; height: 42px; border-radius: 50%;
-  display: grid; place-items: center; font: 700 1.2rem 'Lora', serif; color: #3b2508;
-  background: linear-gradient(var(--zlata), var(--zlata-tmava)); box-shadow: 0 4px 10px rgba(0,0,0,.4);
-}
-.krok h3 { font-size: 1.2rem; margin-top: .4em; }
-.krok p { margin: 0; color: var(--text2); font-size: .96rem; }
-
-/* starosta */
-.starosta { display: grid; grid-template-columns: 220px 1fr; gap: 34px; align-items: center; max-width: 900px; margin: 0 auto; }
-.starosta img { width: 220px; filter: drop-shadow(0 12px 16px rgba(0,0,0,.5)); }
-.bublina { position: relative; background: #f6efe1; color: #3a2a18; padding: 26px 30px; border-radius: 22px; box-shadow: var(--stin); font-size: 1.08rem; }
-.bublina::before { content: ''; position: absolute; left: -16px; top: 50%; transform: translateY(-50%); border: 16px solid transparent; border-left: 0; border-right-color: #f6efe1; }
-.bublina b { color: #8a4b0f; }
-@media (max-width: 680px) {
-  .starosta { grid-template-columns: 1fr; text-align: center; }
-  .starosta img { width: 160px; margin: 0 auto; }
-  .bublina::before { left: 50%; top: -16px; transform: translateX(-50%); border: 16px solid transparent; border-top: 0; border-bottom-color: #f6efe1; }
-}
-
-/* novinky */
-.novinky { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
-.novinka { display: grid; grid-template-columns: 90px 1fr; gap: 18px; padding: 20px 22px; border-radius: 14px; background: var(--karta); }
-.novinka .verze { font: 700 1.1rem 'Lora', serif; color: var(--zlata); }
-.novinka ul { margin: 0; padding-left: 1.1em; color: var(--text2); }
-@media (max-width: 520px) { .novinka { grid-template-columns: 1fr; gap: 6px; } }
-
-/* texty pro vyhledávače */
-.texty { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-.texty h3 { color: var(--zlata); font-size: 1.25rem; }
-.texty p { color: var(--text2); margin: 0; }
-.vse { text-align: center; margin-top: 28px; color: var(--text2); }
-#proc { padding-top: 20px; }
-.vse a { font-weight: 500; }
-
-/* závěr */
-.zaver { text-align: center; background: radial-gradient(ellipse at center, #22324c 0%, var(--noc) 70%); }
-.zaver h2 { font-size: clamp(2rem, 5vw, 3.2rem); color: var(--zlata); }
-.zaver p { color: var(--text2); margin-bottom: 1.6em; }
-
-/* patička */
-footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08); color: var(--text2); font-size: .92rem; }
-footer .obal { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-footer a { color: var(--text2); }
-footer a:hover { color: var(--zlata); }
-footer a.fb-odkaz, footer a.ig-odkaz { display: inline-flex; align-items: center; gap: 7px; }
-footer a.fb-odkaz svg, footer a.ig-odkaz svg { width: 17px; height: 17px; flex: none; }
-
-/* zvětšený obrázek z galerie */
-#lupa { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(5, 8, 14, .92); padding: 20px; cursor: zoom-out; }
-#lupa.otevrena { display: grid; }
-#lupa img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
-
-/* plynulé objevování při posunu */
-.objev { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.objev.videt { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .pas, .dolu, .svetylka .zarovka { animation: none; }
-  .objev { opacity: 1; transform: none; transition: none; }
-}
-
-/* ---------- podstránky ---------- */
-.jazyky { position: relative; margin-left: 6px; }
-.jazyky > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: .92rem; white-space: nowrap; user-select: none; }
-.jazyky > summary::-webkit-details-marker { display: none; }
-.jazyky > summary:hover { background: rgba(255,255,255,.16); }
-.jazyky > summary::after { content: '▾'; opacity: .8; }
-.jazyky img { width: 24px; height: 16px; display: block; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
-.jazyky .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 2px; padding: 8px; border-radius: 12px; background: #1d2433; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
-.jazyky .menu a { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px; color: #e8ecf3; text-decoration: none; font-size: .92rem; white-space: nowrap; }
-.jazyky .menu a:hover { background: rgba(255,255,255,.08); color: var(--zlata); }
-.jazyky .menu a.aktivni { background: rgba(255,210,90,.14); color: var(--zlata); }
-@media (max-width: 600px) { .jazyky > summary span { display: none; } .jazyky .menu { grid-template-columns: 1fr 1fr; width: min(94vw, 360px); } .jazyky .menu a { font-size: .85rem; padding: 6px 8px; gap: 7px; } }
-.podstranka { padding: 96px 0 30px; }
-.zalozky { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 6px 0 30px; }
-.zalozky a { padding: 8px 18px; border-radius: 999px; text-decoration: none; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-weight: 500; font-size: .95rem; }
-.zalozky a:hover { color: var(--zlata); border-color: rgba(255,214,90,.5); }
-.zalozky a.aktivni { color: #3b2508; background: linear-gradient(var(--zlata), var(--zlata-tmava)); border-color: transparent; }
-.hlava { text-align: center; max-width: 820px; margin: 0 auto 34px; }
-.hlava h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); color: var(--zlata); }
-.hlava p { color: var(--text2); }
-.skok { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 10px; }
-.skok a { color: var(--zlata); font-weight: 500; }
-.podstranka section { padding: 40px 0 20px; scroll-margin-top: 80px; }
-.podstranka h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--zlata); text-align: center; }
-.mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-.polozka { background: linear-gradient(180deg, #22324c, var(--karta)); border-radius: 16px; padding: 18px 18px 16px; border: 1px solid rgba(255,255,255,.06); box-shadow: var(--stin); display: flex; flex-direction: column; scroll-margin-top: 90px; }
-.polozka .obr { height: 150px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 12px; }
-.polozka .obr img { max-height: 150px; width: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
-.polozka .obr .emoji { font-size: 76px; line-height: 1; padding-bottom: 14px; }
-.polozka h3 { font-size: 1.22rem; margin-bottom: .35em; }
-.polozka p { margin: 0 0 .6em; color: var(--text2); font-size: .95rem; }
-.polozka dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .9rem; }
-.polozka dt { color: var(--text2); }
-.polozka dd { margin: 0; font-weight: 500; text-align: right; }
-.znacky { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.znacky span { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: rgba(255,214,90,.1); border: 1px solid rgba(255,214,90,.35); color: var(--zlata); }
-.ukoly { margin: 8px 0 0; padding-left: 1.1em; color: var(--text2); font-size: .88rem; }
-.clanek { max-width: 780px; margin: 0 auto; }
-.clanek h2 { text-align: left; margin-top: 1.6em; }
-.clanek h3 { color: var(--text); margin-top: 1.2em; }
-.clanek p, .clanek li { color: #e6e0d4; }
-.clanek li { margin-bottom: .35em; }
-.obsah-cl { background: var(--karta); border-radius: 14px; padding: 16px 22px; margin-bottom: 10px; }
-.obsah-cl ol { margin: .3em 0 0; padding-left: 1.3em; }
-.tip { background: rgba(92,194,106,.1); border-left: 4px solid var(--zelena); padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 1em 0; }
-.clanek details { background: var(--karta); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
-.clanek summary { cursor: pointer; font-weight: 700; }
-.clanek details p { margin: .6em 0 .2em; }
-.zprava { background: var(--karta); border-radius: 16px; padding: 22px 26px; margin-bottom: 20px; }
-.zprava h2 { margin-top: 0 !important; font-size: 1.6rem; }
-.zprava .datum { color: var(--text2); font-size: .9rem; margin-bottom: .6em; }
-.polozka p.kdy { color: var(--text); font-size: .9rem; margin: 0; }
-.polozka p.kdy b { color: var(--text2); font-weight: 400; }
-@media (max-width: 560px) {
-  .mrizka { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .polozka { padding: 12px 11px; border-radius: 12px; }
-  .polozka .obr { height: 96px; margin-bottom: 8px; }
-  .polozka .obr img { max-height: 96px; }
-  .polozka .obr .emoji { font-size: 54px; padding-bottom: 6px; }
-  .polozka h3 { font-size: 1rem; }
-  .polozka p, .polozka p.kdy { font-size: .8rem; }
-  .polozka dl { grid-template-columns: 1fr; gap: 0; font-size: .8rem; }
-  .polozka dd { text-align: left; margin-bottom: 4px; }
-  .znacky span { font-size: .7rem; padding: 2px 7px; }
-}
-.vyzva { text-align: center; padding: 50px 0 60px !important; }
-.vyzva h2 { margin-bottom: .3em; }
-.vyzva p { color: var(--text2); margin-bottom: 1.4em; }
-</style>
+<link rel="preload" as="font" type="font/woff2" href="/assets/ves/overpass-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/ves/novinky.webp" media="(min-width:1180px)">
+<link rel="stylesheet" href="/assets/ves/web.css?v=1">
+<script defer src="/assets/ves/web.js?v=1"></script>
 <script data-goatcounter="https://planov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-<header class="lista pevna" id="lista">
-  <a class="znak" href="/hr/"><img src="/assets/icon-192.png" alt="" width="34" height="34">Planov</a>
-  <nav>
-    <a class="odkaz" href="/hr/enciklopedija/">Enciklopedija</a>
-    <a class="odkaz" href="/hr/vodic/">Vodič</a>
-    <a class="odkaz" href="/hr/novosti/">Novosti</a>
-    <details class="jazyky">
-      <summary aria-label="Jezik"><img src="/assets/vlajky/hr.svg" alt="" width="24" height="16"><span>Hrvatski</span></summary>
-      <div class="menu">
-        <a href="/novinky/" hreflang="cs" lang="cs" onclick="try{localStorage.setItem('planov-jazyk','cs')}catch(e){}"><img src="/assets/vlajky/cs.svg" alt="" width="24" height="16">Čeština</a>
-        <a href="/sk/novinky/" hreflang="sk" lang="sk" onclick="try{localStorage.setItem('planov-jazyk','sk')}catch(e){}"><img src="/assets/vlajky/sk.svg" alt="" width="24" height="16">Slovenčina</a>
-        <a href="/en/news/" hreflang="en" lang="en" onclick="try{localStorage.setItem('planov-jazyk','en')}catch(e){}"><img src="/assets/vlajky/en.svg" alt="" width="24" height="16">English</a>
-        <a href="/de/neuigkeiten/" hreflang="de" lang="de" onclick="try{localStorage.setItem('planov-jazyk','de')}catch(e){}"><img src="/assets/vlajky/de.svg" alt="" width="24" height="16">Deutsch</a>
-        <a href="/pl/aktualnosci/" hreflang="pl" lang="pl" onclick="try{localStorage.setItem('planov-jazyk','pl')}catch(e){}"><img src="/assets/vlajky/pl.svg" alt="" width="24" height="16">Polski</a>
-        <a href="/es/noticias/" hreflang="es" lang="es" onclick="try{localStorage.setItem('planov-jazyk','es')}catch(e){}"><img src="/assets/vlajky/es.svg" alt="" width="24" height="16">Español</a>
-        <a href="/fr/actualites/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('planov-jazyk','fr')}catch(e){}"><img src="/assets/vlajky/fr.svg" alt="" width="24" height="16">Français</a>
-        <a href="/pt/novidades/" hreflang="pt" lang="pt" onclick="try{localStorage.setItem('planov-jazyk','pt')}catch(e){}"><img src="/assets/vlajky/pt.svg" alt="" width="24" height="16">Português</a>
-        <a href="/hu/hirek/" hreflang="hu" lang="hu" onclick="try{localStorage.setItem('planov-jazyk','hu')}catch(e){}"><img src="/assets/vlajky/hu.svg" alt="" width="24" height="16">Magyar</a>
-        <a href="/it/novita/" hreflang="it" lang="it" onclick="try{localStorage.setItem('planov-jazyk','it')}catch(e){}"><img src="/assets/vlajky/it.svg" alt="" width="24" height="16">Italiano</a>
-        <a href="/fi/uutiset/" hreflang="fi" lang="fi" onclick="try{localStorage.setItem('planov-jazyk','fi')}catch(e){}"><img src="/assets/vlajky/fi.svg" alt="" width="24" height="16">Suomi</a>
-        <a href="/sv/nyheter/" hreflang="sv" lang="sv" onclick="try{localStorage.setItem('planov-jazyk','sv')}catch(e){}"><img src="/assets/vlajky/sv.svg" alt="" width="24" height="16">Svenska</a>
-        <a href="/uk/novyny/" hreflang="uk" lang="uk" onclick="try{localStorage.setItem('planov-jazyk','uk')}catch(e){}"><img src="/assets/vlajky/uk.svg" alt="" width="24" height="16">Українська</a>
-        <a href="/hr/novosti/" hreflang="hr" lang="hr" class="aktivni" onclick="try{localStorage.setItem('planov-jazyk','hr')}catch(e){}"><img src="/assets/vlajky/hr.svg" alt="" width="24" height="16">Hrvatski</a>
-      </div>
-    </details>
-  </nav>
-</header>
-
-<main class="podstranka">
-  <div class="obal">
-<nav class="zalozky" aria-label="Navigacija">
-  <a href="/hr/">Početna</a>
-  <a href="/hr/enciklopedija/">Enciklopedija</a>
-  <a href="/hr/vodic/">Vodič</a>
-  <a href="/hr/novosti/" class="aktivni" aria-current="page">Novosti</a>
-</nav>
-<div class="hlava"><h1>Novo u Planovu</h1><p>Što je novo u Planovu. Igra raste sa svakom verzijom – nove zgrade, stanovnici i poboljšanja.</p></div><div class="clanek">
-<article class="zprava" id="verze-0-36"><h2>Verzija 0.36: 14 jezika, šareni auti i pametnija raskrižja</h2><div class="datum">Prosinac 2026</div><p>Planov govori još šest jezika, a promet je pametniji.</p><ul><li>Igra i web sada su i na <b>mađarskom, talijanskom, finskom, švedskom, ukrajinskom i hrvatskom</b> – ukupno 14 jezika. Jezik biraš jednim gumbom sa zastavom.</li><li><b>Boja auta</b>: kad kupiš auto na parkiralištu, biraš između 10 boja, a kasnije je možeš besplatno promijeniti.</li><li><b>Raskrižja</b>: auti prolaze raskrižjem jednim glatkim lukom, više ne kruže ukrug i poštuju semafor na zaustavnoj crti.</li><li>Pred snježnim nanosom auti čekaju u redu jedan iza drugoga.</li><li><b>Toplice</b> sada stoje 100.000 Coin.</li><li>Android aplikacija sama se ponovno pokreće nakon preuzimanja ažuriranja.</li><li>Planov je na <b>Facebooku</b> i <b>Instagramu</b> – poveznice su u Postavkama i na dnu weba.</li></ul></article>
-<article class="zprava" id="verze-0-34"><h2>Verzija 0.34: nova ekonomija po uzoru na Tapped Out</h2><div class="datum">Prosinac 2026</div><p>Novac se u Planovu skupljao prebrzo, pa smo ekonomiju preradili po uzoru na The Simpsons: Tapped Out.</p><ul><li><b>Prihod zgrada</b> sada ovisi uglavnom o duljini kruga – kratki krugovi donose više po satu, dugi su prikladni za noć. Zgrade s viših razina zarađuju malo više.</li><li><b>Nadogradnje zgrada su ukinute.</b> Zgrada se gradi jednom i gotovo; prije nadograđene zgrade vraćene su na osnovnu razinu.</li><li><b>Zadaci stanovnika</b> sada su glavni izvor novca (nagrade su manje za trećinu).</li><li><b>Jeftiniji</b> treninzi igrača, nadogradnje stadiona, trenutni završetak i faze toplica.</li><li>Pet zgrada je poskupjelo: Škola, Slastičarnica, Pivovara, Vidikovac i Kurija.</li></ul><p>Svi novi prihodi su u <a href="/hr/enciklopedija/">enciklopediji</a>.</p></article>
-<article class="zprava" id="verze-0-29"><h2>Verzija 0.29: Planov govori osam jezika</h2><div class="datum">Prosinac 2026</div><ul><li>Igra i web sada su i na <b>poljskom, španjolskom, francuskom i portugalskom (Brazil)</b>.</li><li>Igra sama bira jezik prema mobitelu ili pregledniku – promijeni ga zastavama u Postavkama.</li><li>Nove zastave u izborniku weba.</li></ul></article>
-<article class="zprava" id="advent-2026"><h2>Adventski kalendar je pred vratima</h2><div class="datum">Od 1. prosinca 2026.</div><p>Od 1. prosinca u Planovu se svaki dan otvara jedan prozorčić adventskog kalendara. U njima su božićna drvca, snjegovići, kuhano vino, darovi i Coini. Tko izdrži do Badnjaka, dobit će divovsko božićno drvce za seoski trg.</p><p>Sve božićne predmete naći ćeš u <a href="/hr/enciklopedija/#vanoce">enciklopediji</a>.</p></article>
-<article class="zprava" id="verze-0-28"><h2>Verzija 0.28: Toplice i probna igra</h2><div class="datum">Prosinac 2026</div><p>Nova monumentalna zgrada i druga poboljšanja.</p><ul><li><b>Toplice</b> (od razine 70) u novoj kartici trgovine <b>Posebno</b>. Grade se u 4 faze po 4 dana: geotermalna bušotina, zgrada toplica sa saunom, vanjski termalni bazen i luksuzni wellness sa zlatnim izvorom. Gotove faze ubrzavaju zadatke stanovnika do 10%, a za dovršetak dobivaš značku <b>Toplički tajkun</b>.</li><li><b>Probna igra bez registracije</b> u pregledniku – isprobaj Planov bez računa.</li><li><b>Pješačke prijelaze</b> sada dodaješ i uklanjaš sam – samo dodirni cestu.</li><li>Proizvodi se mogu baciti iz skladišta.</li><li>Prozori se više ne odrežu na uskim zaslonima (mobitel uspravno).</li><li>Ispravci: svaka zgrada ima svoju proizvodnju.</li></ul></article>
-<article class="zprava" id="verze-0-27"><h2>Verzija 0.27: zavoji, parkirališta i vatrogasci na poziv</h2><div class="datum">Prosinac 2026</div><p>Poboljšanja cesta i prometa.</p><ul><li><b>Zavoj jednim dodirom</b>: pri gradnji ceste u nizu plava bočna strelica postavlja cijeli zavoj. Semafori samo na pravim raskrižjima.</li><li>Ceste se pomiču za jedno polje i mogu se graditi preko staza (prijelaz) i preko rijeke (cestovni most).</li><li>Vozila se više ne okreću na raskrižjima ni u zavojima.</li><li><b>Autobusno stajalište</b> samo se okreće prema cesti i može se graditi s bilo koje strane.</li><li><b>Parkiralište</b> je veće, auto parkira pod pravim kutom i kupuje se na parkiralištu.</li><li>Kad gori, <b>dodirni vatrogasnu postaju</b> i vatrogasci kreću.</li><li>Auti i autobusi više se ne crtaju preko zgrada; ispravljene slike novih kuća i autobusnog kolodvora.</li></ul></article>
-<article class="zprava" id="verze-0-26"><h2>Verzija 0.26: ceste, autobusi, proizvodnja i požari</h2><div class="datum">Prosinac 2026</div><p>Veliko zimsko ažuriranje.</p><ul><li><b>Ceste</b> od razine 15: dva traka, raskrižja sa semaforima, pješački prijelazi, rampe na pruzi i cestovni mostovi preko rijeke.</li><li><b>Autobusni kolodvor</b>: kupi autobuse koji sami staju na svakom stajalištu i <b>kombi sa sladoledom</b> koji staje uz pločnik. Karte i sladoled stoje nekoliko novčića i podižu zadovoljstvo stanovnika.</li><li><b>Parkirališta i auti</b>.</li><li><b>Proizvodnja i narudžbe</b>: zgrade proizvode robu, čuvaš je u <b>skladištu</b>, a stanovnici je naručuju na <b>seoskoj oglasnoj ploči</b>. Svaki tjedan stiže i velika narudžba gradonačelnika.</li><li><b>Požari</b>: vatrogasno vozilo juri iz postaje, a ti možeš pomoći kantom.</li><li><b>Snježni nanosi</b> nakon mećave: očisti ih lopatom, pošalji stanovnika ili ralicu iz <b>komunalnog poduzeća</b>.</li><li>Tri nove kuće: <b>brvnara</b>, <b>kućica od cigle</b> i <b>gradska kuća</b>.</li><li>Prší u gostionici za do 4 igrača i <b>s prijateljima online</b>, preglednije karte i ljepša ribolovna natjecanja.</li></ul></article>
-<article class="zprava" id="verze-0-25"><h2>Verzija 0.25: ribiči, krivolovci i gostionica puna igara</h2><div class="datum">Prosinac 2026</div><p>Veliko zimsko ažuriranje za igrače od razine 40.</p><ul><li><b>Ribarska koliba</b> i novi stanovnik, <b>ribočuvar Hacek</b>. Koliba mora stajati uz rijeku.</li><li><b>Krivolovci</b> dolaze do vode stazama, na mostove i molove. Dodirni krivolovca i Hacek će potrčati za njim – za svakog dobivaš nagradu.</li><li><b>Pecanje</b>: zabaci, čekaj da plovak potone i brzo dodirni. Možeš skupiti 12 vrsta – od bodorke do divovskog soma.</li><li>Dnevno <b>ribolovno natjecanje</b> protiv Haceka, Krtice i Krafne.</li><li><b>Mol</b>, <b>čamčić</b> koji plovi rijekom, <b>riblji restoran</b> i božićni <b>štand sa šaranima</b>.</li><li><b>Gostionica Kod Krtice iznutra</b>: karte protiv Krtice, riblji memory, pikado i kuglanje.</li><li>Tri nove značke: Ribič, Lovac na krivolovce i Stalni gost.</li></ul></article>
-<article class="zprava" id="verze-0-24"><h2>Verzija 0.24: uvjeti korištenja i glađe učitavanje</h2><div class="datum">Studeni 2026</div><p>Priprema za službeno pokretanje 1. prosinca.</p><ul><li><b>Glatko učitavanje:</b> prijelaz s prijave u igru, posjeti prijateljima i promjena jezika više ne trepću.</li><li>Novi <a href="/hr/uvjeti.html">uvjeti korištenja</a> i ažurirana <a href="/hr/privatnost.html">pravila privatnosti</a>.</li><li><b>Brisanje računa</b> sada potvrđuješ u jasnom prozoru. Koraci su i na stranici <a href="/hr/brisanje-racuna.html">Izbriši račun</a>.</li><li>E-pošta s kôdovima sada stiže s <b>noreply@planov.cz</b>, a pitanja šalji na <b>info@planov.cz</b>.</li></ul></article>
-<article class="zprava" id="verze-0-23"><h2>Verzija 0.23: potvrda e-pošte i ugodnije upravljanje</h2><div class="datum">Studeni 2026</div><p>Malo, ali korisno ažuriranje.</p><ul><li><b>Potvrda e-pošte</b> kôdom pri registraciji, jasnije poruke o greškama i crveno istaknuto polje koje treba ispraviti.</li><li>Dodirni izvan prozora da ga <b>zatvoriš</b>.</li><li>Kotačić miša više ne zumira kartu dok je prozor otvoren.</li><li>Svaki prozor na mobitelu može se <b>pomicati prstom</b> – i stadion, značke i postavke.</li><li>Verzija u pregledniku ponovno se učitava izravno u novu verziju, pa se ne moraš prijavljivati dvaput.</li></ul></article>
-<article class="zprava" id="verze-0-21"><h2>Verzija 0.21: ljepši stadion i sigurnije spremanje</h2><div class="datum">Studeni 2026</div><p>Ispravci i dorade nakon velikog nogometnog ažuriranja.</p><ul><li><b>Novi izgled stadiona:</b> igrači na preglednim karticama s dresom, brojem i trakom snage, šarena tablica lige i semafor tijekom utakmica.</li><li>Imena igrača i protivnika sada su <b>prevedena</b> na tvoj jezik.</li><li><b>Sigurnije spremanje:</b> stara verzija igre više ne može prebrisati tvoj grad.</li><li>Igra u pregledniku uvijek učitava <b>najnoviju verziju</b>.</li></ul></article>
-<article class="zprava" id="verze-0-20"><h2>Verzija 0.20: vlastita nogometna momčad i nova ekonomija</h2><div class="datum">Studeni 2026</div><p>Veliko ažuriranje stadiona i tvog novca.</p><ul><li><b>Vlastita nogometna momčad:</b> osnuj momčad na stadionu, odaberi boje dresa i dobij 11 igrača. Treniraj ih, igraj jednu <b>ligašku</b> utakmicu dnevno protiv računala i penji se iz općinske lige do prve lige.</li><li><b>Prijateljske utakmice:</b> jednom dnevno protiv prijatelja ili slučajnog protivnika. Tvoj prijatelj dobiva rezultat i malu nagradu.</li><li><b>Nadogradnje stadiona:</b> tribine, teren, svlačionica i reflektori.</li><li><b>Nova ekonomija:</b> novac se više ne skuplja tako brzo, svaki sljedeći primjerak zgrade stoji više, a nadogradnje su skuplje. Gradnja se opet isplati.</li><li><b>Završi odmah:</b> završi gradnju, posao stanovnika ili trening odmah za Coine.</li></ul><p>Češka liga nestala je sa stadiona – umjesto da navijaš za momčad, sada vodiš vlastitu.</p></article>
-<article class="zprava" id="verze-0-19"><h2>Verzija 0.19: glađe udaljavanje i lakša gradnja cesta</h2><div class="datum">Studeni 2026</div><p>Malo, ali ugodno ažuriranje.</p><ul><li>Igra je <b>puno glađa pri udaljavanju</b> – tlo, ceste, rijeka i tračnice sada se crtaju odjednom, pa ništa ne zapinje, a mobitel se manje grije.</li><li>Pri gradnji cesta, staza, tračnica, rijeke ili ograda dovoljno je dodirnuti <b>bilo gdje na sljedećem polju</b> – ne moraš točno pogoditi strelicu.</li></ul><p><b>Savjet:</b> dosadilo ti je potvrđivati svako ažuriranje na mobitelu? Otvori <a href="/hra/">planov.cz/hra</a> u Chromeu i u izborniku (tri točke) odaberi <b>Dodaj na početni zaslon</b>. Planov će tada biti na početnom zaslonu kao aplikacija i sam će se ažurirati.</p></article>
-<article class="zprava" id="verze-0-18"><h2>Verzija 0.18: stanovnici idu na posao</h2><div class="datum">Studeni 2026</div><p>Stanovnici sada stvarno idu na posao.</p><ul><li>Kad stanovnik dobije posao koji se radi unutra, <b>ode do svoje zgrade i uđe</b> – pekar u pekaru, krčmar u gostionicu, kovač u kovačnicu. Dodirni zgradu ili otvori popis stanovnika da vidiš tko je unutra i koliko je još ostalo.</li><li>Kad je posao gotov, izlaze s uskličnikom.</li><li>Likovi sada pri hodu <b>gegaju</b> umjesto da skakuću.</li><li>Igra je <b>lakša</b> – mobiteli se manje griju i glatka je i kad je udaljena.</li><li>Magla je nestala.</li></ul></article>
-<article class="zprava" id="verze-0-17"><h2>Verzija 0.17: stigao je vlak!</h2><div class="datum">Studeni 2026</div><p>U Planov je stigla parna lokomotiva s dva crvena vagona.</p><ul><li>Polaži <b>tračnice</b> u nizu kao ceste – same se spajaju u zavoje i skretnice.</li><li>Sagradi <b>zatvoreni krug tračnica kroz kolodvor</b>, dodirni vlak i daj mu posao. Klizi prugom i na skretnicama sam bira put.</li><li>Gdje tračnice prelaze cestu, nastaje <b>prijelaz s rampama</b> – stanovnici čekaju da vlak prođe.</li><li><b>Željeznički most</b> prevozi vlak preko rijeke.</li><li>Kolodvor i tračnice sada se otključavaju na razini 20.</li><li>Sada možeš <b>otkazati</b> posao stanovnika ili vlaka.</li></ul><p>Sve o vlaku naći ćeš u <a href="/hr/enciklopedija/#vlak">enciklopediji</a>.</p></article>
-<article class="zprava" id="verze-0-16"><h2>Verzija 0.16: smreka, ljepše ograde i objašnjeno zadovoljstvo</h2><div class="datum">Studeni 2026</div><ul><li><b>Novo crnogorično drvo</b> – snježna smreka od razine 3.</li><li><b>Kutovi ograda</b> sada izgledaju kao pravi kutovi.</li><li><b>Dodirni zadovoljstvo</b> gore i igra će ti objasniti što znači.</li><li>Ceste u nizu sada se postavljaju trokutima na rubovima polja.</li><li>Uvjet zadovoljstva za crkvu i dvorac izražen je u postocima, kao pokraj smajlića.</li><li>Web verzija sada se sama ažurira kad izađe nova verzija.</li></ul></article>
-<article class="zprava" id="verze-0-15"><h2>Verzija 0.15: Planov govori četiri jezika</h2><div class="datum">Studeni 2026</div><ul><li><b>Četiri jezika</b> – igra je sada na češkom, slovačkom, engleskom i njemačkom. Mijenjaj ih zastavama na zaslonu za prijavu ili u Postavkama; likovi imaju vlastita imena na svakom jeziku.</li><li><b>Nova valuta: Coin</b> – isti naziv na svim jezicima.</li><li><b>Gradonačelnik Boris kao vodič</b> – novi igrači dobivaju kratko razgledavanje, a pomoć je uvijek u Postavkama.</li><li><b>Ceste u nizu</b> – polaži staze, ceste i rijeku jednu za drugom strelicama.</li><li><b>Precizniji dodir</b> zgrada koje stoje blizu jedna drugoj.</li><li><b>Android aplikacija</b> za preuzimanje izravno s planov.cz.</li></ul></article>
-<article class="zprava" id="verze-0-14"><h2>Verzija 0.14: brže na mobitelima i nova adresa</h2><div class="datum">Studeni 2026</div><ul><li>Štedi bateriju mobitela i radi glađe.</li><li>Planov ima svoju adresu, <b>planov.cz</b>, i novi zaslon učitavanja.</li><li>Nove verzije učitavaju se same – ne treba čistiti predmemoriju.</li></ul></article>
-<article class="zprava" id="verze-0-13"><h2>Verzija 0.13: drveni prozori i ljepša trgovina</h2><div class="datum">Studeni 2026</div><ul><li>Ljepši drveni prozori i gumbi.</li><li>Trgovina zeleno prikazuje što si možeš priuštiti, a crveno što još ne.</li><li>Popravljeni vatrogasna postaja i vijećnica.</li></ul></article>
-</div>
-<section class="vyzva">
-  <h2>Želiš to vidjeti svojim očima?</h2>
-  <p>Planov je besplatan, bez oglasa i bez preuzimanja. Samo klikni i igraj.</p>
-  <a class="tl tl-hrat" href="/hra/?lang=hr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>IGRAJ BESPLATNO</a>
-</section>
-
-  </div>
-</main>
-<footer>
-  <div class="obal">
-    <div>© 2026 Planov · Izradio <b>Aleš Jaroš</b></div>
-    <nav>
-      <a href="/hra/?lang=hr">Igraj</a>
-      <a href="/hr/enciklopedija/">Enciklopedija</a>
-      <a href="/hr/vodic/">Vodič</a>
-      <a href="/hr/novosti/">Novosti</a>
-      <a href="/hr/uvjeti.html">Uvjeti korištenja</a>
-      <a href="/hr/privatnost.html">Privatnost</a>
-      <a href="/hr/brisanje-racuna.html">Izbriši račun</a>
-      <a href="https://vapik.itch.io/planov" rel="noopener">Planov na itch.io</a>
-      <a class="fb-odkaz" href="https://facebook.com/planovgame" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Prati nas na Facebooku</a>
-      <a class="ig-odkaz" href="https://instagram.com/planovgame" target="_blank" rel="noopener noreferrer" aria-label="Prati nas na Instagramu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Prati nas na Instagramu</a>
-    </nav>
-  </div>
-</footer>
-
+<body class="podstranka">
+<header class="zahlavi"><picture class="panorama"><source media="(max-width:600px)" srcset="/assets/ves/novinky-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/novinky-t.webp"><img src="/assets/ves/novinky.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="obal"><div class="horni"><a class="cedule mala" href="/hr/">Planov</a><nav class="menu" aria-label="Izbornik"><button type="button" aria-expanded="false">Izbornik</button><div class="odkazy"><a href="/hr/vodic/">Vodič</a><a href="/hr/enciklopedija/">Zgrade i stanovnici</a><a href="/hr/novosti/" aria-current="page">Novosti</a><details class="jazyky"><summary aria-label="Jezik: Hrvatski">Hrvatski</summary><ul><li><a href="/novinky/" hreflang="cs" lang="cs" data-j="cs">Čeština</a></li><li><a href="/sk/novinky/" hreflang="sk" lang="sk" data-j="sk">Slovenčina</a></li><li><a href="/en/news/" hreflang="en" lang="en" data-j="en">English</a></li><li><a href="/de/neuigkeiten/" hreflang="de" lang="de" data-j="de">Deutsch</a></li><li><a href="/pl/aktualnosci/" hreflang="pl" lang="pl" data-j="pl">Polski</a></li><li><a href="/es/noticias/" hreflang="es" lang="es" data-j="es">Español</a></li><li><a href="/fr/actualites/" hreflang="fr" lang="fr" data-j="fr">Français</a></li><li><a href="/pt/novidades/" hreflang="pt" lang="pt" data-j="pt">Português</a></li><li><a href="/hu/hirek/" hreflang="hu" lang="hu" data-j="hu">Magyar</a></li><li><a href="/it/novita/" hreflang="it" lang="it" data-j="it">Italiano</a></li><li><a href="/fi/uutiset/" hreflang="fi" lang="fi" data-j="fi">Suomi</a></li><li><a href="/sv/nyheter/" hreflang="sv" lang="sv" data-j="sv">Svenska</a></li><li><a href="/uk/novyny/" hreflang="uk" lang="uk" data-j="uk">Українська</a></li><li><a href="/hr/novosti/" hreflang="hr" lang="hr" data-j="hr" aria-current="true">Hrvatski</a></li></ul></details></div></nav><a class="hrat" href="/hra/?lang=hr">Igraj besplatno</a></div><div class="text"><h1>Novo u Planovu</h1><p class="uvodem">Što je novo u Planovu. Igra raste sa svakom verzijom – nove zgrade, stanovnici i poboljšanja.</p></div></div></header>
+<main class="telo"><div class="obal">
+<article class="zprava" id="verze-0-67"><div class="bok"><time datetime="2026-12-23">23. prosinca 2026.</time><img src="/assets/enc2/b-radnice.webp" alt="" width="177" height="184" loading="lazy"></div><div class="obsah"><h2>Verzija 0.67: kuće u novom ruhu</h2><ul><li>Sve kuće, drveće, ceste i snijeg nacrtani su iznova.</li><li>Označiš više kuća odjednom i preseliš ih jednim potezom. Ceste, tračnice i rijeka ostaju na mjestu.</li><li>Svjetiljku možeš postaviti i na cestu ili stazu.</li><li>Grmlje, panjeve i stijene ukloniš za nekoliko Coina.</li></ul></div></article>
+<article class="zprava" id="verze-0-66"><div class="bok"><time datetime="2026-12-20">20. prosinca 2026.</time><img src="/assets/enc2/b-sluzebna.webp" alt="" width="200" height="175" loading="lazy"></div><div class="obsah"><h2>Verzija 0.66: lakši početak i policijski auto</h2><ul><li>Novo selo počinje s 10 000 Coin.</li><li>Iz postaje u ophodnju kreće policijski auto.</li><li>Igra se udobno igra i kad mobitel držiš uspravno.</li><li>Od razine 100 napreduje se sporije.</li></ul></div></article>
+<article class="zprava" id="verze-0-58"><div class="bok"><time datetime="2026-12-18">18. prosinca 2026.</time><img src="/assets/enc2/b-hrad_pejsek.webp" alt="" width="200" height="153" loading="lazy"></div><div class="obsah"><h2>Verzija 0.58: dvorci na napuhavanje i balonerka Bublina</h2><ul><li>Od razine 45 možeš unajmiti dvorac na napuhavanje. Ostaje nekoliko sati i popravlja ljudima raspoloženje.</li><li>S najmom dolazi balonerka Bublina.</li></ul></div></article>
+<article class="zprava" id="verze-0-56"><div class="bok"><time datetime="2026-12-17">17. prosinca 2026.</time><img src="/assets/enc2/c-jarmila.webp" alt="" width="82" height="128" loading="lazy"></div><div class="obsah"><h2>Verzija 0.56: prijava preko Googlea i probno selo koje se ne gubi</h2><ul><li>Prijaviš se preko Googlea, bez još jedne lozinke.</li><li>Selo iz probne igre prebaciš na novi račun.</li><li>Jedan račun igra samo na jednom uređaju, pa dvije igre ne prepisuju jedna drugu.</li></ul></div></article>
+<article class="zprava" id="verze-0-55"><div class="bok"><time datetime="2026-12-17">17. prosinca 2026.</time><img src="/assets/enc2/b-ruske_kolo.webp" alt="" width="158" height="184" loading="lazy"></div><div class="obsah"><h2>Verzija 0.55: lunapark</h2><ul><li>Od razine 75 gradiš vrata i iza njih deset atrakcija: vrtuljak, panoramski kotač, autodrom, ukleti dvorac i tobogan.</li><li>Kod snagatora, limenki i na streljani igraš za nagradu.</li><li>Što više atrakcija stoji uz vrata, to lunapark više zarađuje.</li></ul></div></article>
+<article class="zprava" id="verze-0-50"><div class="bok"><time datetime="2026-12-15">15. prosinca 2026.</time><img src="/assets/enc2/b-myslivna.webp" alt="" width="200" height="167" loading="lazy"></div><div class="obsah"><h2>Verzija 0.50: lovačka kuća i lovočuvar Kara</h2><ul><li>Od razine 30 gradiš lovačku kuću. U nju dolazi lovočuvar Kara, koji poznaje svaku srnu u šumi.</li><li>Nova zemljišta su jeftinija.</li><li>Ralica vozi u svojoj traci.</li></ul></div></article>
+<article class="zprava" id="verze-0-49"><div class="bok"><time datetime="2026-12-15">15. prosinca 2026.</time><img src="/assets/enc2/b-nadrazi.webp" alt="" width="200" height="166" loading="lazy"></div><div class="obsah"><h2>Verzija 0.49: više vlakova i nove boje</h2><ul><li>Tračnicama mogu voziti dva vlaka, od razine 195 tri.</li><li>Lokomotivi i vagonima biraš boju.</li><li>Slijepi kolosijek s odbojnikom.</li><li>Snijeg koji pada može se isključiti u Postavkama.</li></ul></div></article>
+<article class="zprava" id="verze-0-39"><div class="bok"><time datetime="2026-12-14">14. prosinca 2026.</time><img src="/assets/enc2/b-rozhledna.webp" alt="" width="125" height="184" loading="lazy"></div><div class="obsah"><h2>Verzija 0.39: tri puta veća karta</h2><ul><li>Oko sela je tri puta više mjesta. Ono što još nije tvoje skrivaju oblaci.</li><li>Za radionice možeš kupiti još jednu proizvodnu liniju.</li><li>Igra se učitava brže: 13 MB umjesto 43.</li></ul></div></article>
+<article class="zprava" id="verze-0-37"><div class="bok"><time datetime="2026-12-13">13. prosinca 2026.</time><img src="/assets/enc2/b-prejezd.webp" alt="" width="182" height="121" loading="lazy"></div><div class="obsah"><h2>Verzija 0.37: rampe i red na cesti</h2><ul><li>Na pružnim prijelazima spuštaju se rampe.</li><li>Ljudi i auti nestaju iza kuća kako treba.</li><li>Autobusu biraš boju, a vozilo koje ne želiš možeš ukloniti.</li></ul></div></article>
+<article class="zprava" id="verze-0-36"><div class="bok"><div class="datum">Prosinac 2026</div><img src="/assets/enc2/b-silnice_prejezd.webp" alt="" width="200" height="166" loading="lazy"></div><div class="obsah"><h2>Verzija 0.36: 14 jezika, šareni auti i pametnija raskrižja</h2><p>Planov govori još šest jezika, a promet je pametniji.</p><ul><li>Igra i web sada su i na <b>mađarskom, talijanskom, finskom, švedskom, ukrajinskom i hrvatskom</b> – ukupno 14 jezika. Jezik biraš jednim gumbom sa zastavom.</li><li><b>Boja auta</b>: kad kupiš auto na parkiralištu, biraš između 10 boja, a kasnije je možeš besplatno promijeniti.</li><li><b>Raskrižja</b>: auti prolaze raskrižjem jednim glatkim lukom, više ne kruže ukrug i poštuju semafor na zaustavnoj crti.</li><li>Pred snježnim nanosom auti čekaju u redu jedan iza drugoga.</li><li><b>Toplice</b> sada stoje 100.000 Coin.</li><li>Android aplikacija sama se ponovno pokreće nakon preuzimanja ažuriranja.</li><li>Planov je na <b>Facebooku</b> i <b>Instagramu</b> – poveznice su u Postavkama i na dnu weba.</li></ul></div></article>
+<article class="zprava" id="verze-0-34"><div class="bok"><div class="datum">Prosinac 2026</div><img src="/assets/enc2/c-zlatuska.webp" alt="" width="48" height="128" loading="lazy"></div><div class="obsah"><h2>Verzija 0.34: nova ekonomija</h2><p>Novac se u Planovu gomilao prebrzo, pa smo preradili ekonomiju.</p><ul><li><b>Prihod zgrada</b> sada ovisi uglavnom o duljini kruga – kratki krugovi donose više po satu, dugi su prikladni za noć. Zgrade s viših razina zarađuju malo više.</li><li><b>Nadogradnje zgrada su ukinute.</b> Zgrada se gradi jednom i gotovo; prije nadograđene zgrade vraćene su na osnovnu razinu.</li><li><b>Zadaci stanovnika</b> sada su glavni izvor novca (nagrade su manje za trećinu).</li><li><b>Jeftiniji</b> treninzi igrača, nadogradnje stadiona, trenutni završetak i faze toplica.</li><li>Pet zgrada je poskupjelo: Škola, Slastičarnica, Pivovara, Vidikovac i Kurija.</li></ul><p>Svi novi prihodi su u <a href="/hr/enciklopedija/">enciklopediji</a>.</p></div></article>
+<article class="zprava" id="verze-0-29"><div class="bok"><div class="datum">Prosinac 2026</div></div><div class="obsah"><h2>Verzija 0.29: Planov govori osam jezika</h2><ul><li>Igra i web sada su i na <b>poljskom, španjolskom, francuskom i portugalskom (Brazil)</b>.</li><li>Igra sama bira jezik prema mobitelu ili pregledniku – promijeni ga zastavama u Postavkama.</li><li>Nove zastave u izborniku weba.</li></ul></div></article>
+<article class="zprava" id="advent-2026"><div class="bok"><div class="datum">Od 1. prosinca 2026.</div><img src="/assets/enc2/b-velky_strom.webp" alt="" width="85" height="184" loading="lazy"></div><div class="obsah"><h2>Adventski kalendar je pred vratima</h2><p>Od 1. prosinca u Planovu se svaki dan otvara jedan prozorčić adventskog kalendara. U njima su božićna drvca, snjegovići, kuhano vino, darovi i Coini. Tko izdrži do Badnjaka, dobit će divovsko božićno drvce za seoski trg.</p><p>Sve božićne predmete naći ćeš u <a href="/hr/enciklopedija/#vanoce">enciklopediji</a>.</p></div></article>
+<article class="zprava" id="verze-0-28"><div class="bok"><div class="datum">Prosinac 2026</div><img src="/assets/enc2/b-termalni_lazne.webp" alt="" width="200" height="77" loading="lazy"></div><div class="obsah"><h2>Verzija 0.28: Toplice i probna igra</h2><p>Nova monumentalna zgrada i druga poboljšanja.</p><ul><li><b>Toplice</b> (od razine 70) u novoj kartici trgovine <b>Posebno</b>. Grade se u 4 faze po 4 dana: geotermalna bušotina, zgrada toplica sa saunom, vanjski termalni bazen i luksuzni wellness sa zlatnim izvorom. Gotove faze ubrzavaju zadatke stanovnika do 10%, a za dovršetak dobivaš značku <b>Toplički tajkun</b>.</li><li><b>Probna igra bez registracije</b> u pregledniku – isprobaj Planov bez računa.</li><li><b>Pješačke prijelaze</b> sada dodaješ i uklanjaš sam – samo dodirni cestu.</li><li>Proizvodi se mogu baciti iz skladišta.</li><li>Prozori se više ne odrežu na uskim zaslonima (mobitel uspravno).</li><li>Ispravci: svaka zgrada ima svoju proizvodnju.</li></ul></div></article>
+<article class="zprava" id="verze-0-27"><div class="bok"><div class="datum">Prosinac 2026</div><img src="/assets/enc2/b-parkoviste.webp" alt="" width="153" height="77" loading="lazy"></div><div class="obsah"><h2>Verzija 0.27: zavoji, parkirališta i vatrogasci na poziv</h2><p>Poboljšanja cesta i prometa.</p><ul><li><b>Zavoj jednim dodirom</b>: pri gradnji ceste u nizu plava bočna strelica postavlja cijeli zavoj. Semafori samo na pravim raskrižjima.</li><li>Ceste se pomiču za jedno polje i mogu se graditi preko staza (prijelaz) i preko rijeke (cestovni most).</li><li>Vozila se više ne okreću na raskrižjima ni u zavojima.</li><li><b>Autobusno stajalište</b> samo se okreće prema cesti i može se graditi s bilo koje strane.</li><li><b>Parkiralište</b> je veće, auto parkira pod pravim kutom i kupuje se na parkiralištu.</li><li>Kad gori, <b>dodirni vatrogasnu postaju</b> i vatrogasci kreću.</li><li>Auti i autobusi više se ne crtaju preko zgrada; ispravljene slike novih kuća i autobusnog kolodvora.</li></ul></div></article>
+<article class="zprava" id="verze-0-26"><div class="bok"><div class="datum">Prosinac 2026</div><img src="/assets/enc2/b-autobusove_nadrazi.webp" alt="" width="200" height="124" loading="lazy"></div><div class="obsah"><h2>Verzija 0.26: ceste, autobusi, proizvodnja i požari</h2><p>Veliko zimsko ažuriranje.</p><ul><li><b>Ceste</b> od razine 15: dva traka, raskrižja sa semaforima, pješački prijelazi, rampe na pruzi i cestovni mostovi preko rijeke.</li><li><b>Autobusni kolodvor</b>: kupi autobuse koji sami staju na svakom stajalištu i <b>kombi sa sladoledom</b> koji staje uz pločnik. Karte i sladoled stoje nekoliko novčića i podižu zadovoljstvo stanovnika.</li><li><b>Parkirališta i auti</b>.</li><li><b>Proizvodnja i narudžbe</b>: zgrade proizvode robu, čuvaš je u <b>skladištu</b>, a stanovnici je naručuju na <b>seoskoj oglasnoj ploči</b>. Svaki tjedan stiže i velika narudžba gradonačelnika.</li><li><b>Požari</b>: vatrogasno vozilo juri iz postaje, a ti možeš pomoći kantom.</li><li><b>Snježni nanosi</b> nakon mećave: očisti ih lopatom, pošalji stanovnika ili ralicu iz <b>komunalnog poduzeća</b>.</li><li>Tri nove kuće: <b>brvnara</b>, <b>kućica od cigle</b> i <b>gradska kuća</b>.</li><li>Prší u gostionici za do 4 igrača i <b>s prijateljima online</b>, preglednije karte i ljepša ribolovna natjecanja.</li></ul></div></article>
+<article class="zprava" id="verze-0-25"><div class="bok"><div class="datum">Prosinac 2026</div><img src="/assets/enc2/b-rybarska_chata.webp" alt="" width="200" height="165" loading="lazy"></div><div class="obsah"><h2>Verzija 0.25: ribiči, krivolovci i gostionica puna igara</h2><p>Veliko zimsko ažuriranje za igrače od razine 40.</p><ul><li><b>Ribarska koliba</b> i novi stanovnik, <b>ribočuvar Hacek</b>. Koliba mora stajati uz rijeku.</li><li><b>Krivolovci</b> dolaze do vode stazama, na mostove i molove. Dodirni krivolovca i Hacek će potrčati za njim – za svakog dobivaš nagradu.</li><li><b>Pecanje</b>: zabaci, čekaj da plovak potone i brzo dodirni. Možeš skupiti 12 vrsta – od bodorke do divovskog soma.</li><li>Dnevno <b>ribolovno natjecanje</b> protiv Haceka, Krtice i Krafne.</li><li><b>Mol</b>, <b>čamčić</b> koji plovi rijekom, <b>riblji restoran</b> i božićni <b>štand sa šaranima</b>.</li><li><b>Gostionica Kod Krtice iznutra</b>: karte protiv Krtice, riblji memory, pikado i kuglanje.</li><li>Tri nove značke: Ribič, Lovac na krivolovce i Stalni gost.</li></ul></div></article>
+<article class="zprava" id="verze-0-24"><div class="bok"><div class="datum">Studeni 2026</div></div><div class="obsah"><h2>Verzija 0.24: uvjeti korištenja i glađe učitavanje</h2><p>Priprema za službeno pokretanje 1. prosinca.</p><ul><li><b>Glatko učitavanje:</b> prijelaz s prijave u igru, posjeti prijateljima i promjena jezika više ne trepću.</li><li>Novi <a href="/hr/uvjeti.html">uvjeti korištenja</a> i ažurirana <a href="/hr/privatnost.html">pravila privatnosti</a>.</li><li><b>Brisanje računa</b> sada potvrđuješ u jasnom prozoru. Koraci su i na stranici <a href="/hr/brisanje-racuna.html">Izbriši račun</a>.</li><li>E-pošta s kôdovima sada stiže s <b>noreply@planov.cz</b>, a pitanja šalji na <b>info@planov.cz</b>.</li></ul></div></article>
+<article class="zprava" id="verze-0-23"><div class="bok"><div class="datum">Studeni 2026</div></div><div class="obsah"><h2>Verzija 0.23: potvrda e-pošte i ugodnije upravljanje</h2><p>Malo, ali korisno ažuriranje.</p><ul><li><b>Potvrda e-pošte</b> kôdom pri registraciji, jasnije poruke o greškama i crveno istaknuto polje koje treba ispraviti.</li><li>Dodirni izvan prozora da ga <b>zatvoriš</b>.</li><li>Kotačić miša više ne zumira kartu dok je prozor otvoren.</li><li>Svaki prozor na mobitelu može se <b>pomicati prstom</b> – i stadion, značke i postavke.</li><li>Verzija u pregledniku ponovno se učitava izravno u novu verziju, pa se ne moraš prijavljivati dvaput.</li></ul></div></article>
+<article class="zprava" id="verze-0-21"><div class="bok"><div class="datum">Studeni 2026</div><img src="/assets/enc2/c-pepik.webp" alt="" width="94" height="128" loading="lazy"></div><div class="obsah"><h2>Verzija 0.21: ljepši stadion i sigurnije spremanje</h2><p>Ispravci i dorade nakon velikog nogometnog ažuriranja.</p><ul><li><b>Novi izgled stadiona:</b> igrači na preglednim karticama s dresom, brojem i trakom snage, šarena tablica lige i semafor tijekom utakmica.</li><li>Imena igrača i protivnika sada su <b>prevedena</b> na tvoj jezik.</li><li><b>Sigurnije spremanje:</b> stara verzija igre više ne može prebrisati tvoj grad.</li><li>Igra u pregledniku uvijek učitava <b>najnoviju verziju</b>.</li></ul></div></article>
+<article class="zprava" id="verze-0-20"><div class="bok"><div class="datum">Studeni 2026</div><img src="/assets/enc2/b-stadion.webp" alt="" width="200" height="131" loading="lazy"></div><div class="obsah"><h2>Verzija 0.20: vlastita nogometna momčad i nova ekonomija</h2><p>Veliko ažuriranje stadiona i tvog novca.</p><ul><li><b>Vlastita nogometna momčad:</b> osnuj momčad na stadionu, odaberi boje dresa i dobij 11 igrača. Treniraj ih, igraj jednu <b>ligašku</b> utakmicu dnevno protiv računala i penji se iz općinske lige do prve lige.</li><li><b>Prijateljske utakmice:</b> jednom dnevno protiv prijatelja ili slučajnog protivnika. Tvoj prijatelj dobiva rezultat i malu nagradu.</li><li><b>Nadogradnje stadiona:</b> tribine, teren, svlačionica i reflektori.</li><li><b>Nova ekonomija:</b> novac se više ne skuplja tako brzo, svaki sljedeći primjerak zgrade stoji više, a nadogradnje su skuplje. Gradnja se opet isplati.</li><li><b>Završi odmah:</b> završi gradnju, posao stanovnika ili trening odmah za Coine.</li></ul><p>Češka liga nestala je sa stadiona – umjesto da navijaš za momčad, sada vodiš vlastitu.</p></div></article>
+<article class="zprava" id="verze-0-19"><div class="bok"><div class="datum">Studeni 2026</div></div><div class="obsah"><h2>Verzija 0.19: glađe udaljavanje i lakša gradnja cesta</h2><p>Malo, ali ugodno ažuriranje.</p><ul><li>Igra je <b>puno glađa pri udaljavanju</b> – tlo, ceste, rijeka i tračnice sada se crtaju odjednom, pa ništa ne zapinje, a mobitel se manje grije.</li><li>Pri gradnji cesta, staza, tračnica, rijeke ili ograda dovoljno je dodirnuti <b>bilo gdje na sljedećem polju</b> – ne moraš točno pogoditi strelicu.</li></ul><p><b>Savjet:</b> dosadilo ti je potvrđivati svako ažuriranje na mobitelu? Otvori <a href="/hra/">planov.cz/hra</a> u Chromeu i u izborniku (tri točke) odaberi <b>Dodaj na početni zaslon</b>. Planov će tada biti na početnom zaslonu kao aplikacija i sam će se ažurirati.</p></div></article>
+<article class="zprava" id="verze-0-18"><div class="bok"><div class="datum">Studeni 2026</div><img src="/assets/enc2/c-kolacek.webp" alt="" width="74" height="128" loading="lazy"></div><div class="obsah"><h2>Verzija 0.18: stanovnici idu na posao</h2><p>Stanovnici sada stvarno idu na posao.</p><ul><li>Kad stanovnik dobije posao koji se radi unutra, <b>ode do svoje zgrade i uđe</b> – pekar u pekaru, krčmar u gostionicu, kovač u kovačnicu. Dodirni zgradu ili otvori popis stanovnika da vidiš tko je unutra i koliko je još ostalo.</li><li>Kad je posao gotov, izlaze s uskličnikom.</li><li>Likovi sada pri hodu <b>gegaju</b> umjesto da skakuću.</li><li>Igra je <b>lakša</b> – mobiteli se manje griju i glatka je i kad je udaljena.</li><li>Magla je nestala.</li></ul></div></article>
+<article class="zprava" id="verze-0-17"><div class="bok"><div class="datum">Studeni 2026</div><img src="/assets/enc2/b-koleje.webp" alt="" width="200" height="101" loading="lazy"></div><div class="obsah"><h2>Verzija 0.17: stigao je vlak!</h2><p>U Planov je stigla parna lokomotiva s dva crvena vagona.</p><ul><li>Polaži <b>tračnice</b> u nizu kao ceste – same se spajaju u zavoje i skretnice.</li><li>Sagradi <b>zatvoreni krug tračnica kroz kolodvor</b>, dodirni vlak i daj mu posao. Klizi prugom i na skretnicama sam bira put.</li><li>Gdje tračnice prelaze cestu, nastaje <b>prijelaz s rampama</b> – stanovnici čekaju da vlak prođe.</li><li><b>Željeznički most</b> prevozi vlak preko rijeke.</li><li>Kolodvor i tračnice sada se otključavaju na razini 20.</li><li>Sada možeš <b>otkazati</b> posao stanovnika ili vlaka.</li></ul><p>Sve o vlaku naći ćeš u <a href="/hr/enciklopedija/#vlak">enciklopediji</a>.</p></div></article>
+<article class="zprava" id="verze-0-16"><div class="bok"><div class="datum">Studeni 2026</div><img src="/assets/enc2/b-smrk.webp" alt="" width="70" height="142" loading="lazy"></div><div class="obsah"><h2>Verzija 0.16: smreka, ljepše ograde i objašnjeno zadovoljstvo</h2><ul><li><b>Novo crnogorično drvo</b> – snježna smreka od razine 3.</li><li><b>Kutovi ograda</b> sada izgledaju kao pravi kutovi.</li><li><b>Dodirni zadovoljstvo</b> gore i igra će ti objasniti što znači.</li><li>Ceste u nizu sada se postavljaju trokutima na rubovima polja.</li><li>Uvjet zadovoljstva za crkvu i dvorac izražen je u postocima, kao pokraj smajlića.</li><li>Web verzija sada se sama ažurira kad izađe nova verzija.</li></ul></div></article>
+<article class="zprava" id="verze-0-15"><div class="bok"><div class="datum">Studeni 2026</div><img src="/assets/enc2/c-bohous.webp" alt="" width="86" height="128" loading="lazy"></div><div class="obsah"><h2>Verzija 0.15: Planov govori četiri jezika</h2><ul><li><b>Četiri jezika</b> – igra je sada na češkom, slovačkom, engleskom i njemačkom. Mijenjaj ih zastavama na zaslonu za prijavu ili u Postavkama; likovi imaju vlastita imena na svakom jeziku.</li><li><b>Nova valuta: Coin</b> – isti naziv na svim jezicima.</li><li><b>Gradonačelnik Boris kao vodič</b> – novi igrači dobivaju kratko razgledavanje, a pomoć je uvijek u Postavkama.</li><li><b>Ceste u nizu</b> – polaži staze, ceste i rijeku jednu za drugom strelicama.</li><li><b>Precizniji dodir</b> zgrada koje stoje blizu jedna drugoj.</li><li><b>Android aplikacija</b> za preuzimanje izravno s planov.cz.</li></ul></div></article>
+<article class="zprava" id="verze-0-14"><div class="bok"><div class="datum">Studeni 2026</div></div><div class="obsah"><h2>Verzija 0.14: brže na mobitelima i nova adresa</h2><ul><li>Štedi bateriju mobitela i radi glađe.</li><li>Planov ima svoju adresu, <b>planov.cz</b>, i novi zaslon učitavanja.</li><li>Nove verzije učitavaju se same – ne treba čistiti predmemoriju.</li></ul></div></article>
+<article class="zprava" id="verze-0-13"><div class="bok"><div class="datum">Studeni 2026</div><img src="/assets/enc2/b-hasici.webp" alt="" width="200" height="156" loading="lazy"></div><div class="obsah"><h2>Verzija 0.13: drveni prozori i ljepša trgovina</h2><ul><li>Ljepši drveni prozori i gumbi.</li><li>Trgovina zeleno prikazuje što si možeš priuštiti, a crveno što još ne.</li><li>Popravljeni vatrogasna postaja i vijećnica.</li></ul></div></article>
+</div></main>
+<div class="bod"><div class="kraj" aria-hidden="true"><img class="l" src="/assets/ves/domu-4l.webp" alt="" loading="lazy" decoding="async"><img class="s" src="/assets/ves/domu-4.webp" alt="" loading="lazy" decoding="async"><img class="p" src="/assets/ves/domu-4p.webp" alt="" loading="lazy" decoding="async"></div><div class="stred"><footer class="pata"><div class="kudy"><h2>Kamo dalje</h2><ul class="rozcestnik"><li><a class="sipka" href="/hr/vodic/">Vodič za početnike</a></li><li><a class="sipka" href="/hr/enciklopedija/">Zgrade i stanovnici</a></li><li><a class="sipka" href="/hr/novosti/" aria-current="page">Novosti</a></li></ul></div><picture class="zaber"><source media="(max-width:600px)" srcset="/assets/ves/konec-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/konec-t.webp"><img src="/assets/ves/konec-t.webp" alt="" loading="lazy" decoding="async"></picture><div class="konec"><div class="konec-obce" aria-hidden="true">Planov<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 40L100 0" stroke="#c2202c" stroke-width="5"/></svg></div><div><p>Ovdje selo završava. Igru je napravio Aleš Jaroš.</p><ul class="drobne"><li><a href="/hr/uvjeti.html">Uvjeti korištenja</a></li><li><a href="/hr/privatnost.html">Privatnost</a></li><li><a href="/hr/brisanje-racuna.html">Izbriši račun</a></li><li><a href="https://facebook.com/planovgame" rel="noopener">Facebook</a></li><li><a href="https://instagram.com/planovgame" rel="noopener">Instagram</a></li><li><a href="https://vapik.itch.io/planov" rel="noopener">itch.io</a></li></ul></div></div></footer></div></div>
 </body>
 </html>

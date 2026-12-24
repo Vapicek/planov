@@ -22,38 +22,25 @@
 <link rel="alternate" hreflang="hr" href="https://planov.cz/hr/privatnost.html">
 <link rel="alternate" hreflang="x-default" href="https://planov.cz/en/privacy.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
-<meta name="theme-color" content="#152033">
-<style>
-@font-face { font-family: 'Lora'; src: url('/assets/lora.woff') format('woff'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-400.woff') format('woff'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-700.woff') format('woff'); font-weight: 700; font-display: swap; }
-body { margin: 0; background: #101826; color: #f4efe6; font: 17px/1.7 'Poppins', system-ui, sans-serif; }
-.obal { width: min(780px, 100% - 40px); margin: 0 auto; padding: 40px 0 60px; }
-a { color: #ffd65a; }
-h1 { font-family: 'Lora', Georgia, serif; color: #ffd65a; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; }
-.zpet { display: inline-block; margin-bottom: 20px; text-decoration: none; }
-.list { background: #1c2a40; border-radius: 18px; padding: 10px 30px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-ul { padding-left: 1.2em; }
-b { color: #ffe08a; }
-</style>
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="theme-color" content="#ecf3fd">
+<link rel="preload" as="font" type="font/woff2" href="/assets/ves/overpass-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/ves/info.webp" media="(min-width:1180px)">
+<link rel="stylesheet" href="/assets/ves/web.css?v=1">
+<script defer src="/assets/ves/web.js?v=1"></script>
 <script data-goatcounter="https://planov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-<div class="obal">
-  <a class="zpet" href="/de/">← Zurück zu Planov</a>
-  <h1>Datenschutz</h1>
-  <div class="list">
-    <p><b>Verantwortlicher:</b> Aleš Jaroš, Entwickler von Planov. Kontakt: <a href="mailto:info@planov.cz">info@planov.cz</a></p>
-    <p><b>Was wir speichern:</b></p><ul><li>E-Mail – für die Anmeldung, die Kontobestätigung und das Zurücksetzen des Passworts. Andere Spieler sehen sie nicht.</li><li>Passwort – nur verschlüsselt, niemand kennt es.</li><li>Nick – andere Spieler sehen ihn (Freunde, Besuche, Fußballliga).</li><li>Spielstand – dein Dorf, Geld, Stufe, Fußballteam und Sicherungen (die letzten 30).</li><li>Freunde, Freundschaftsanfragen und Ergebnisse von Freundschaftsspielen.</li><li>Datum der Registrierung und des letzten Spiels.</li></ul>
-    <p><b>Wofür:</b> nur für den Betrieb des Spiels – damit du auf verschiedenen Geräten spielen, Freunde haben und deinen Fortschritt behalten kannst. Ohne diese Daten funktioniert das Spiel nicht (Rechtsgrundlage ist die Erfüllung der Nutzungsbedingungen). Wir verkaufen keine Daten und nutzen keine Werbung und kein Tracking.</p>
-    <p><b>Wer Zugriff auf die Daten hat:</b></p><ul><li>der Entwickler – zur Verwaltung des Spiels und zur Fehlerbehebung (sieht Nick, E-Mail und Spielstand).</li><li>Supabase – Datenbank und Anmeldung, Server in Irland (EU).</li><li>Brevo – verschickt die E-Mails mit Codes, Frankreich (EU).</li><li>Google – nur wenn du dich über Google anmeldest: bestätigt dein Konto und übermittelt uns deine E-Mail. Das Spiel merkt sich außerdem eine zufällige Nummer des letzten Starts, damit immer nur auf einem Gerät gespielt wird.</li><li>GitHub Pages – hostet die Website planov.cz und verarbeitet beim Besuch deine IP-Adresse.</li></ul>
-    <p><b>Besucherstatistik:</b> planov.cz zählt Besuche anonym mit GoatCounter – ohne Cookies und ohne personenbezogene Daten.</p>
-    <p><b>Wie lange:</b> solange du ein Konto hast. Wenn du es löschst, verschwindet alles auf einmal, auch die Sicherungen.</p>
-    <p><b>Löschen:</b> in den Einstellungen → KONTO LÖSCHEN (funktioniert auch auf <a href="/hra/">planov.cz/hra</a>) oder per E-Mail an <a href="mailto:info@planov.cz">info@planov.cz</a>. Das Löschen erfolgt sofort und endgültig.</p>
-    <p><b>Deine Rechte:</b> Du kannst erfahren, welche Daten wir über dich haben, sie berichtigen oder löschen lassen oder eine Kopie in einem übertragbaren Format verlangen. Schreib einfach an <a href="mailto:info@planov.cz">info@planov.cz</a>. Beschweren kannst du dich bei deiner Datenschutzbehörde (in Tschechien: <a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>).</p>
-    <p><b>Kinder:</b> Spieler unter 15 Jahren brauchen die Erlaubnis eines Elternteils.</p>
-  </div>
-  <p style="text-align:center;margin-top:24px"><a href="/de/nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="/de/konto-loeschen.html">Konto löschen</a></p>
-</div>
+<body class="podstranka drobna">
+<header class="zahlavi"><picture class="panorama"><source media="(max-width:600px)" srcset="/assets/ves/info-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/info-t.webp"><img src="/assets/ves/info.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="obal"><div class="horni"><a class="cedule mala" href="/de/">Planov</a><nav class="menu" aria-label="Menü"><button type="button" aria-expanded="false">Menü</button><div class="odkazy"><a href="/de/anleitung/">Anleitung</a><a href="/de/lexikon/">Gebäude und Bewohner</a><a href="/de/neuigkeiten/">Neuigkeiten</a><details class="jazyky"><summary aria-label="Sprache: Deutsch">Deutsch</summary><ul><li><a href="/ochrana-udaju.html" hreflang="cs" lang="cs" data-j="cs">Čeština</a></li><li><a href="/sk/ochrana-udajov.html" hreflang="sk" lang="sk" data-j="sk">Slovenčina</a></li><li><a href="/en/privacy.html" hreflang="en" lang="en" data-j="en">English</a></li><li><a href="/de/datenschutz.html" hreflang="de" lang="de" data-j="de" aria-current="true">Deutsch</a></li><li><a href="/pl/prywatnosc.html" hreflang="pl" lang="pl" data-j="pl">Polski</a></li><li><a href="/es/privacidad.html" hreflang="es" lang="es" data-j="es">Español</a></li><li><a href="/fr/confidentialite.html" hreflang="fr" lang="fr" data-j="fr">Français</a></li><li><a href="/pt/privacidade.html" hreflang="pt" lang="pt" data-j="pt">Português</a></li><li><a href="/hu/adatvedelem.html" hreflang="hu" lang="hu" data-j="hu">Magyar</a></li><li><a href="/it/privacy.html" hreflang="it" lang="it" data-j="it">Italiano</a></li><li><a href="/fi/tietosuoja.html" hreflang="fi" lang="fi" data-j="fi">Suomi</a></li><li><a href="/sv/integritet.html" hreflang="sv" lang="sv" data-j="sv">Svenska</a></li><li><a href="/uk/konfidentsiinist.html" hreflang="uk" lang="uk" data-j="uk">Українська</a></li><li><a href="/hr/privatnost.html" hreflang="hr" lang="hr" data-j="hr">Hrvatski</a></li></ul></details></div></nav><a class="hrat" href="/hra/?lang=de">Kostenlos spielen</a></div><div class="text"><h1>Datenschutz</h1></div></div></header>
+<main class="telo"><div class="obal"><div class="listina"><p><b>Verantwortlicher:</b> Aleš Jaroš, Entwickler von Planov. Kontakt: <a href="mailto:info@planov.cz">info@planov.cz</a></p>
+<p><b>Was wir speichern:</b></p><ul><li>E-Mail – für die Anmeldung, die Kontobestätigung und das Zurücksetzen des Passworts. Andere Spieler sehen sie nicht.</li><li>Passwort – nur verschlüsselt, niemand kennt es.</li><li>Nick – andere Spieler sehen ihn (Freunde, Besuche, Fußballliga).</li><li>Spielstand – dein Dorf, Geld, Stufe, Fußballteam und Sicherungen (die letzten 30).</li><li>Freunde, Freundschaftsanfragen und Ergebnisse von Freundschaftsspielen.</li><li>Datum der Registrierung und des letzten Spiels.</li></ul>
+<p><b>Wofür:</b> nur für den Betrieb des Spiels – damit du auf verschiedenen Geräten spielen, Freunde haben und deinen Fortschritt behalten kannst. Ohne diese Daten funktioniert das Spiel nicht (Rechtsgrundlage ist die Erfüllung der Nutzungsbedingungen). Wir verkaufen keine Daten und nutzen keine Werbung und kein Tracking.</p>
+<p><b>Wer Zugriff auf die Daten hat:</b></p><ul><li>der Entwickler – zur Verwaltung des Spiels und zur Fehlerbehebung (sieht Nick, E-Mail und Spielstand).</li><li>Supabase – Datenbank und Anmeldung, Server in Irland (EU).</li><li>Brevo – verschickt die E-Mails mit Codes, Frankreich (EU).</li><li>Google – nur wenn du dich über Google anmeldest: bestätigt dein Konto und übermittelt uns deine E-Mail. Das Spiel merkt sich außerdem eine zufällige Nummer des letzten Starts, damit immer nur auf einem Gerät gespielt wird.</li><li>GitHub Pages – hostet die Website planov.cz und verarbeitet beim Besuch deine IP-Adresse.</li></ul>
+<p><b>Besucherstatistik:</b> planov.cz zählt Besuche anonym mit GoatCounter – ohne Cookies und ohne personenbezogene Daten.</p>
+<p><b>Wie lange:</b> solange du ein Konto hast. Wenn du es löschst, verschwindet alles auf einmal, auch die Sicherungen.</p>
+<p><b>Löschen:</b> in den Einstellungen → KONTO LÖSCHEN (funktioniert auch auf <a href="/hra/">planov.cz/hra</a>) oder per E-Mail an <a href="mailto:info@planov.cz">info@planov.cz</a>. Das Löschen erfolgt sofort und endgültig.</p>
+<p><b>Deine Rechte:</b> Du kannst erfahren, welche Daten wir über dich haben, sie berichtigen oder löschen lassen oder eine Kopie in einem übertragbaren Format verlangen. Schreib einfach an <a href="mailto:info@planov.cz">info@planov.cz</a>. Beschweren kannst du dich bei deiner Datenschutzbehörde (in Tschechien: <a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>).</p>
+<p><b>Kinder:</b> Spieler unter 15 Jahren brauchen die Erlaubnis eines Elternteils.</p></div></div></main>
+<div class="bod"><div class="kraj" aria-hidden="true"><img class="l" src="/assets/ves/domu-4l.webp" alt="" loading="lazy" decoding="async"><img class="s" src="/assets/ves/domu-4.webp" alt="" loading="lazy" decoding="async"><img class="p" src="/assets/ves/domu-4p.webp" alt="" loading="lazy" decoding="async"></div><div class="stred"><footer class="pata"><div class="kudy"><h2>Wohin jetzt</h2><ul class="rozcestnik"><li><a class="sipka" href="/de/anleitung/">Anleitung für Anfänger</a></li><li><a class="sipka" href="/de/lexikon/">Gebäude und Bewohner</a></li><li><a class="sipka" href="/de/neuigkeiten/">Neuigkeiten</a></li></ul></div><picture class="zaber"><source media="(max-width:600px)" srcset="/assets/ves/konec-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/konec-t.webp"><img src="/assets/ves/konec-t.webp" alt="" loading="lazy" decoding="async"></picture><div class="konec"><div class="konec-obce" aria-hidden="true">Planov<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 40L100 0" stroke="#c2202c" stroke-width="5"/></svg></div><div><p>Hier endet das Dorf. Das Spiel hat Aleš Jaroš gemacht.</p><ul class="drobne"><li><a href="/de/nutzungsbedingungen.html">Nutzungsbedingungen</a></li><li><a href="/de/datenschutz.html">Datenschutz</a></li><li><a href="/de/konto-loeschen.html">Konto löschen</a></li><li><a href="https://facebook.com/planovgame" rel="noopener">Facebook</a></li><li><a href="https://instagram.com/planovgame" rel="noopener">Instagram</a></li><li><a href="https://vapik.itch.io/planov" rel="noopener">itch.io</a></li></ul></div></div></footer></div></div>
 </body>
 </html>

@@ -22,38 +22,25 @@
 <link rel="alternate" hreflang="hr" href="https://planov.cz/hr/privatnost.html">
 <link rel="alternate" hreflang="x-default" href="https://planov.cz/en/privacy.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
-<meta name="theme-color" content="#152033">
-<style>
-@font-face { font-family: 'Lora'; src: url('/assets/lora.woff') format('woff'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-400.woff') format('woff'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-700.woff') format('woff'); font-weight: 700; font-display: swap; }
-body { margin: 0; background: #101826; color: #f4efe6; font: 17px/1.7 'Poppins', system-ui, sans-serif; }
-.obal { width: min(780px, 100% - 40px); margin: 0 auto; padding: 40px 0 60px; }
-a { color: #ffd65a; }
-h1 { font-family: 'Lora', Georgia, serif; color: #ffd65a; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; }
-.zpet { display: inline-block; margin-bottom: 20px; text-decoration: none; }
-.list { background: #1c2a40; border-radius: 18px; padding: 10px 30px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-ul { padding-left: 1.2em; }
-b { color: #ffe08a; }
-</style>
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="theme-color" content="#ecf3fd">
+<link rel="preload" as="font" type="font/woff2" href="/assets/ves/overpass-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/ves/info.webp" media="(min-width:1180px)">
+<link rel="stylesheet" href="/assets/ves/web.css?v=1">
+<script defer src="/assets/ves/web.js?v=1"></script>
 <script data-goatcounter="https://planov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-<div class="obal">
-  <a class="zpet" href="/hu/">← Vissza a Planovba</a>
-  <h1>Adatvédelmi tájékoztató</h1>
-  <div class="list">
-    <p><b>Adatkezelő:</b> Aleš Jaroš, a Planov készítője. Kapcsolat: <a href="mailto:info@planov.cz">info@planov.cz</a></p>
-    <p><b>Mit tárolunk:</b></p><ul><li>e-mail – belépéshez, a fiók ellenőrzéséhez és a jelszó visszaállításához. Más játékosok nem látják.</li><li>jelszó – csak titkosítva, senki sem ismeri.</li><li>becenév – más játékosok látják (barátok, látogatások, focibajnokság).</li><li>mentett játék – a falud, pénzed, szinted, focicsapatod és a mentések (az utolsó 30).</li><li>barátok, barátfelkérések és a barátságos meccsek eredményei.</li><li>mikor regisztráltál és mikor játszottál utoljára.</li></ul>
-    <p><b>Mire használjuk:</b> kizárólag a játék működtetésére – hogy különböző eszközökön játszhass, lehessenek barátaid, és soha ne veszítsd el a haladásodat. A játék ezek nélkül nem működhet (a jogalap a felhasználási feltételek teljesítése). Adatokat nem adunk el, reklámot és követést nem használunk.</p>
-    <p><b>Ki fér hozzá az adatokhoz:</b></p><ul><li>a játék készítője – a működtetéshez és a hibák javításához (látja a beceneved, e-mailed és mentett játékod).</li><li>Supabase – adatbázis és belépés, szerverek Írországban (EU).</li><li>Brevo – a kódos e-maileket küldi, Franciaország (EU).</li><li>Google – csak ha Google-lel lépsz be: ellenőrzi a fiókodat és átadja nekünk az e-mail-címedet. A játék az utolsó indítás véletlen számát is megjegyzi, hogy egyszerre csak egy eszközön lehessen játszani.</li><li>GitHub Pages – a planov.cz weboldalt tárolja, és látogatáskor kezeli az IP-címedet.</li></ul>
-    <p><b>Látogatási statisztika:</b> a planov.cz névtelenül számolja a látogatásokat a GoatCounterrel – sütik és személyes adatok nélkül.</p>
-    <p><b>Meddig:</b> amíg van fiókod. Ha törlöd, minden azonnal törlődik, a mentésekkel együtt.</p>
-    <p><b>Törlés:</b> a Beállítások → FIÓK TÖRLÉSE menüpontban (a <a href="/hra/">planov.cz/hra</a> oldalon is működik), vagy e-mailben: <a href="mailto:info@planov.cz">info@planov.cz</a>. A törlés azonnali és végleges.</p>
-    <p><b>Jogaid:</b> kérdezheted, milyen adatokat tárolunk rólad, kérheted a javításukat vagy törlésüket, vagy másolatot hordozható formátumban. Elég írni az <a href="mailto:info@planov.cz">info@planov.cz</a> címre. Panaszt tehetsz az adatvédelmi hatóságnál is (Csehországban: <a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>).</p>
-    <p><b>Gyerekek:</b> 15 év alatti játékosoknak szülői engedély kell.</p>
-  </div>
-  <p style="text-align:center;margin-top:24px"><a href="/hu/feltetelek.html">Felhasználási feltételek</a> · <a href="/hu/fiok-torlese.html">A fiók törlése</a></p>
-</div>
+<body class="podstranka drobna">
+<header class="zahlavi"><picture class="panorama"><source media="(max-width:600px)" srcset="/assets/ves/info-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/info-t.webp"><img src="/assets/ves/info.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="obal"><div class="horni"><a class="cedule mala" href="/hu/">Planov</a><nav class="menu" aria-label="Menü"><button type="button" aria-expanded="false">Menü</button><div class="odkazy"><a href="/hu/utmutato/">Útmutató</a><a href="/hu/enciklopedia/">Épületek és lakók</a><a href="/hu/hirek/">Hírek</a><details class="jazyky"><summary aria-label="Nyelv: Magyar">Magyar</summary><ul><li><a href="/ochrana-udaju.html" hreflang="cs" lang="cs" data-j="cs">Čeština</a></li><li><a href="/sk/ochrana-udajov.html" hreflang="sk" lang="sk" data-j="sk">Slovenčina</a></li><li><a href="/en/privacy.html" hreflang="en" lang="en" data-j="en">English</a></li><li><a href="/de/datenschutz.html" hreflang="de" lang="de" data-j="de">Deutsch</a></li><li><a href="/pl/prywatnosc.html" hreflang="pl" lang="pl" data-j="pl">Polski</a></li><li><a href="/es/privacidad.html" hreflang="es" lang="es" data-j="es">Español</a></li><li><a href="/fr/confidentialite.html" hreflang="fr" lang="fr" data-j="fr">Français</a></li><li><a href="/pt/privacidade.html" hreflang="pt" lang="pt" data-j="pt">Português</a></li><li><a href="/hu/adatvedelem.html" hreflang="hu" lang="hu" data-j="hu" aria-current="true">Magyar</a></li><li><a href="/it/privacy.html" hreflang="it" lang="it" data-j="it">Italiano</a></li><li><a href="/fi/tietosuoja.html" hreflang="fi" lang="fi" data-j="fi">Suomi</a></li><li><a href="/sv/integritet.html" hreflang="sv" lang="sv" data-j="sv">Svenska</a></li><li><a href="/uk/konfidentsiinist.html" hreflang="uk" lang="uk" data-j="uk">Українська</a></li><li><a href="/hr/privatnost.html" hreflang="hr" lang="hr" data-j="hr">Hrvatski</a></li></ul></details></div></nav><a class="hrat" href="/hra/?lang=hu">Ingyenes játék</a></div><div class="text"><h1>Adatvédelmi tájékoztató</h1></div></div></header>
+<main class="telo"><div class="obal"><div class="listina"><p><b>Adatkezelő:</b> Aleš Jaroš, a Planov készítője. Kapcsolat: <a href="mailto:info@planov.cz">info@planov.cz</a></p>
+<p><b>Mit tárolunk:</b></p><ul><li>e-mail – belépéshez, a fiók ellenőrzéséhez és a jelszó visszaállításához. Más játékosok nem látják.</li><li>jelszó – csak titkosítva, senki sem ismeri.</li><li>becenév – más játékosok látják (barátok, látogatások, focibajnokság).</li><li>mentett játék – a falud, pénzed, szinted, focicsapatod és a mentések (az utolsó 30).</li><li>barátok, barátfelkérések és a barátságos meccsek eredményei.</li><li>mikor regisztráltál és mikor játszottál utoljára.</li></ul>
+<p><b>Mire használjuk:</b> kizárólag a játék működtetésére – hogy különböző eszközökön játszhass, lehessenek barátaid, és soha ne veszítsd el a haladásodat. A játék ezek nélkül nem működhet (a jogalap a felhasználási feltételek teljesítése). Adatokat nem adunk el, reklámot és követést nem használunk.</p>
+<p><b>Ki fér hozzá az adatokhoz:</b></p><ul><li>a játék készítője – a működtetéshez és a hibák javításához (látja a beceneved, e-mailed és mentett játékod).</li><li>Supabase – adatbázis és belépés, szerverek Írországban (EU).</li><li>Brevo – a kódos e-maileket küldi, Franciaország (EU).</li><li>Google – csak ha Google-lel lépsz be: ellenőrzi a fiókodat és átadja nekünk az e-mail-címedet. A játék az utolsó indítás véletlen számát is megjegyzi, hogy egyszerre csak egy eszközön lehessen játszani.</li><li>GitHub Pages – a planov.cz weboldalt tárolja, és látogatáskor kezeli az IP-címedet.</li></ul>
+<p><b>Látogatási statisztika:</b> a planov.cz névtelenül számolja a látogatásokat a GoatCounterrel – sütik és személyes adatok nélkül.</p>
+<p><b>Meddig:</b> amíg van fiókod. Ha törlöd, minden azonnal törlődik, a mentésekkel együtt.</p>
+<p><b>Törlés:</b> a Beállítások → FIÓK TÖRLÉSE menüpontban (a <a href="/hra/">planov.cz/hra</a> oldalon is működik), vagy e-mailben: <a href="mailto:info@planov.cz">info@planov.cz</a>. A törlés azonnali és végleges.</p>
+<p><b>Jogaid:</b> kérdezheted, milyen adatokat tárolunk rólad, kérheted a javításukat vagy törlésüket, vagy másolatot hordozható formátumban. Elég írni az <a href="mailto:info@planov.cz">info@planov.cz</a> címre. Panaszt tehetsz az adatvédelmi hatóságnál is (Csehországban: <a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>).</p>
+<p><b>Gyerekek:</b> 15 év alatti játékosoknak szülői engedély kell.</p></div></div></main>
+<div class="bod"><div class="kraj" aria-hidden="true"><img class="l" src="/assets/ves/domu-4l.webp" alt="" loading="lazy" decoding="async"><img class="s" src="/assets/ves/domu-4.webp" alt="" loading="lazy" decoding="async"><img class="p" src="/assets/ves/domu-4p.webp" alt="" loading="lazy" decoding="async"></div><div class="stred"><footer class="pata"><div class="kudy"><h2>Merre tovább</h2><ul class="rozcestnik"><li><a class="sipka" href="/hu/utmutato/">Útmutató kezdőknek</a></li><li><a class="sipka" href="/hu/enciklopedia/">Épületek és lakók</a></li><li><a class="sipka" href="/hu/hirek/">Hírek</a></li></ul></div><picture class="zaber"><source media="(max-width:600px)" srcset="/assets/ves/konec-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/konec-t.webp"><img src="/assets/ves/konec-t.webp" alt="" loading="lazy" decoding="async"></picture><div class="konec"><div class="konec-obce" aria-hidden="true">Planov<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 40L100 0" stroke="#c2202c" stroke-width="5"/></svg></div><div><p>Itt véget ér a falu. A játékot Aleš Jaroš készítette.</p><ul class="drobne"><li><a href="/hu/feltetelek.html">Felhasználási feltételek</a></li><li><a href="/hu/adatvedelem.html">Adatvédelem</a></li><li><a href="/hu/fiok-torlese.html">Fiók törlése</a></li><li><a href="https://facebook.com/planovgame" rel="noopener">Facebook</a></li><li><a href="https://instagram.com/planovgame" rel="noopener">Instagram</a></li><li><a href="https://vapik.itch.io/planov" rel="noopener">itch.io</a></li></ul></div></div></footer></div></div>
 </body>
 </html>

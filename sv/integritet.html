@@ -22,38 +22,25 @@
 <link rel="alternate" hreflang="hr" href="https://planov.cz/hr/privatnost.html">
 <link rel="alternate" hreflang="x-default" href="https://planov.cz/en/privacy.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
-<meta name="theme-color" content="#152033">
-<style>
-@font-face { font-family: 'Lora'; src: url('/assets/lora.woff') format('woff'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-400.woff') format('woff'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('/assets/poppins-700.woff') format('woff'); font-weight: 700; font-display: swap; }
-body { margin: 0; background: #101826; color: #f4efe6; font: 17px/1.7 'Poppins', system-ui, sans-serif; }
-.obal { width: min(780px, 100% - 40px); margin: 0 auto; padding: 40px 0 60px; }
-a { color: #ffd65a; }
-h1 { font-family: 'Lora', Georgia, serif; color: #ffd65a; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; }
-.zpet { display: inline-block; margin-bottom: 20px; text-decoration: none; }
-.list { background: #1c2a40; border-radius: 18px; padding: 10px 30px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-ul { padding-left: 1.2em; }
-b { color: #ffe08a; }
-</style>
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="theme-color" content="#ecf3fd">
+<link rel="preload" as="font" type="font/woff2" href="/assets/ves/overpass-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/ves/info.webp" media="(min-width:1180px)">
+<link rel="stylesheet" href="/assets/ves/web.css?v=1">
+<script defer src="/assets/ves/web.js?v=1"></script>
 <script data-goatcounter="https://planov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-<div class="obal">
-  <a class="zpet" href="/sv/">← Tillbaka till Planov</a>
-  <h1>Integritetspolicy</h1>
-  <div class="list">
-    <p><b>Personuppgiftsansvarig:</b> Aleš Jaroš, skapare av Planov. Kontakt: <a href="mailto:info@planov.cz">info@planov.cz</a></p>
-    <p><b>Vad vi sparar:</b></p><ul><li>e-post – för inloggning, verifiering av kontot och återställning av lösenord. Andra spelare kan inte se den.</li><li>lösenord – bara krypterat, ingen känner till det.</li><li>smeknamn – andra spelare kan se det (vänner, besök, fotbollsligan).</li><li>sparat spel – din by, pengar, nivå, fotbollslag och säkerhetskopior (de 30 senaste).</li><li>vänner, vänförfrågningar och resultat från vänskapsmatcher.</li><li>när du registrerade dig och senast spelade.</li></ul>
-    <p><b>Vad det används till:</b> bara för att driva spelet – så att du kan spela på olika enheter, ha vänner och aldrig förlora dina framsteg. Spelet fungerar inte utan dessa uppgifter (den rättsliga grunden är att fullgöra användarvillkoren). Vi säljer inga uppgifter och använder ingen reklam eller spårning.</p>
-    <p><b>Vem har tillgång till uppgifterna:</b></p><ul><li>spelets skapare – för att driva spelet och lösa problem (ser smeknamn, e-post och sparat spel).</li><li>Supabase – databas och inloggning, servrar på Irland (EU).</li><li>Brevo – skickar e-post med koder, Frankrike (EU).</li><li>Google – bara om du loggar in med Google: bekräftar ditt konto och ger oss din e-post. Spelet minns också ett slumpnummer för senaste starten, så att man bara spelar på en enhet åt gången.</li><li>GitHub Pages – är värd för webbplatsen planov.cz och behandlar din IP-adress när du besöker den.</li></ul>
-    <p><b>Besöksstatistik:</b> planov.cz räknar besök anonymt med GoatCounter – utan kakor och utan personuppgifter.</p>
-    <p><b>Hur länge:</b> så länge du har ett konto. När du raderar det försvinner allt direkt, även säkerhetskopiorna.</p>
-    <p><b>Radering:</b> i Inställningar → RADERA KONTO (fungerar även på <a href="/hra/">planov.cz/hra</a>), eller via e-post till <a href="mailto:info@planov.cz">info@planov.cz</a>. Raderingen sker direkt och är permanent.</p>
-    <p><b>Dina rättigheter:</b> du kan fråga vilka uppgifter vi har om dig, få dem rättade eller raderade, eller få en kopia i ett portabelt format. Skriv bara till <a href="mailto:info@planov.cz">info@planov.cz</a>. Du kan också klaga hos dataskyddsmyndigheten (i Tjeckien: <a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>).</p>
-    <p><b>Barn:</b> spelare under 15 år behöver en förälders tillåtelse.</p>
-  </div>
-  <p style="text-align:center;margin-top:24px"><a href="/sv/villkor.html">Användarvillkor</a> · <a href="/sv/radera-konto.html">Radera ditt konto</a></p>
-</div>
+<body class="podstranka drobna">
+<header class="zahlavi"><picture class="panorama"><source media="(max-width:600px)" srcset="/assets/ves/info-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/info-t.webp"><img src="/assets/ves/info.webp" alt="" fetchpriority="high" decoding="async"></picture><div class="obal"><div class="horni"><a class="cedule mala" href="/sv/">Planov</a><nav class="menu" aria-label="Meny"><button type="button" aria-expanded="false">Meny</button><div class="odkazy"><a href="/sv/guide/">Guide</a><a href="/sv/uppslagsverk/">Byggnader och invånare</a><a href="/sv/nyheter/">Nyheter</a><details class="jazyky"><summary aria-label="Språk: Svenska">Svenska</summary><ul><li><a href="/ochrana-udaju.html" hreflang="cs" lang="cs" data-j="cs">Čeština</a></li><li><a href="/sk/ochrana-udajov.html" hreflang="sk" lang="sk" data-j="sk">Slovenčina</a></li><li><a href="/en/privacy.html" hreflang="en" lang="en" data-j="en">English</a></li><li><a href="/de/datenschutz.html" hreflang="de" lang="de" data-j="de">Deutsch</a></li><li><a href="/pl/prywatnosc.html" hreflang="pl" lang="pl" data-j="pl">Polski</a></li><li><a href="/es/privacidad.html" hreflang="es" lang="es" data-j="es">Español</a></li><li><a href="/fr/confidentialite.html" hreflang="fr" lang="fr" data-j="fr">Français</a></li><li><a href="/pt/privacidade.html" hreflang="pt" lang="pt" data-j="pt">Português</a></li><li><a href="/hu/adatvedelem.html" hreflang="hu" lang="hu" data-j="hu">Magyar</a></li><li><a href="/it/privacy.html" hreflang="it" lang="it" data-j="it">Italiano</a></li><li><a href="/fi/tietosuoja.html" hreflang="fi" lang="fi" data-j="fi">Suomi</a></li><li><a href="/sv/integritet.html" hreflang="sv" lang="sv" data-j="sv" aria-current="true">Svenska</a></li><li><a href="/uk/konfidentsiinist.html" hreflang="uk" lang="uk" data-j="uk">Українська</a></li><li><a href="/hr/privatnost.html" hreflang="hr" lang="hr" data-j="hr">Hrvatski</a></li></ul></details></div></nav><a class="hrat" href="/hra/?lang=sv">Spela gratis</a></div><div class="text"><h1>Integritetspolicy</h1></div></div></header>
+<main class="telo"><div class="obal"><div class="listina"><p><b>Personuppgiftsansvarig:</b> Aleš Jaroš, skapare av Planov. Kontakt: <a href="mailto:info@planov.cz">info@planov.cz</a></p>
+<p><b>Vad vi sparar:</b></p><ul><li>e-post – för inloggning, verifiering av kontot och återställning av lösenord. Andra spelare kan inte se den.</li><li>lösenord – bara krypterat, ingen känner till det.</li><li>smeknamn – andra spelare kan se det (vänner, besök, fotbollsligan).</li><li>sparat spel – din by, pengar, nivå, fotbollslag och säkerhetskopior (de 30 senaste).</li><li>vänner, vänförfrågningar och resultat från vänskapsmatcher.</li><li>när du registrerade dig och senast spelade.</li></ul>
+<p><b>Vad det används till:</b> bara för att driva spelet – så att du kan spela på olika enheter, ha vänner och aldrig förlora dina framsteg. Spelet fungerar inte utan dessa uppgifter (den rättsliga grunden är att fullgöra användarvillkoren). Vi säljer inga uppgifter och använder ingen reklam eller spårning.</p>
+<p><b>Vem har tillgång till uppgifterna:</b></p><ul><li>spelets skapare – för att driva spelet och lösa problem (ser smeknamn, e-post och sparat spel).</li><li>Supabase – databas och inloggning, servrar på Irland (EU).</li><li>Brevo – skickar e-post med koder, Frankrike (EU).</li><li>Google – bara om du loggar in med Google: bekräftar ditt konto och ger oss din e-post. Spelet minns också ett slumpnummer för senaste starten, så att man bara spelar på en enhet åt gången.</li><li>GitHub Pages – är värd för webbplatsen planov.cz och behandlar din IP-adress när du besöker den.</li></ul>
+<p><b>Besöksstatistik:</b> planov.cz räknar besök anonymt med GoatCounter – utan kakor och utan personuppgifter.</p>
+<p><b>Hur länge:</b> så länge du har ett konto. När du raderar det försvinner allt direkt, även säkerhetskopiorna.</p>
+<p><b>Radering:</b> i Inställningar → RADERA KONTO (fungerar även på <a href="/hra/">planov.cz/hra</a>), eller via e-post till <a href="mailto:info@planov.cz">info@planov.cz</a>. Raderingen sker direkt och är permanent.</p>
+<p><b>Dina rättigheter:</b> du kan fråga vilka uppgifter vi har om dig, få dem rättade eller raderade, eller få en kopia i ett portabelt format. Skriv bara till <a href="mailto:info@planov.cz">info@planov.cz</a>. Du kan också klaga hos dataskyddsmyndigheten (i Tjeckien: <a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>).</p>
+<p><b>Barn:</b> spelare under 15 år behöver en förälders tillåtelse.</p></div></div></main>
+<div class="bod"><div class="kraj" aria-hidden="true"><img class="l" src="/assets/ves/domu-4l.webp" alt="" loading="lazy" decoding="async"><img class="s" src="/assets/ves/domu-4.webp" alt="" loading="lazy" decoding="async"><img class="p" src="/assets/ves/domu-4p.webp" alt="" loading="lazy" decoding="async"></div><div class="stred"><footer class="pata"><div class="kudy"><h2>Vart nu</h2><ul class="rozcestnik"><li><a class="sipka" href="/sv/guide/">Guide för nybörjare</a></li><li><a class="sipka" href="/sv/uppslagsverk/">Byggnader och invånare</a></li><li><a class="sipka" href="/sv/nyheter/">Nyheter</a></li></ul></div><picture class="zaber"><source media="(max-width:600px)" srcset="/assets/ves/konec-m.webp"><source media="(max-width:1179px)" srcset="/assets/ves/konec-t.webp"><img src="/assets/ves/konec-t.webp" alt="" loading="lazy" decoding="async"></picture><div class="konec"><div class="konec-obce" aria-hidden="true">Planov<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 40L100 0" stroke="#c2202c" stroke-width="5"/></svg></div><div><p>Här slutar byn. Spelet är gjort av Aleš Jaroš.</p><ul class="drobne"><li><a href="/sv/villkor.html">Användarvillkor</a></li><li><a href="/sv/integritet.html">Integritet</a></li><li><a href="/sv/radera-konto.html">Radera konto</a></li><li><a href="https://facebook.com/planovgame" rel="noopener">Facebook</a></li><li><a href="https://instagram.com/planovgame" rel="noopener">Instagram</a></li><li><a href="https://vapik.itch.io/planov" rel="noopener">itch.io</a></li></ul></div></div></footer></div></div>
 </body>
 </html>
