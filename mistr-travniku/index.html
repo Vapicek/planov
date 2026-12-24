@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mistr Trávníků</title>
+<meta name="description" content="Vypěstujte si anglický trávník. Česká hra o péči o trávník od března do listopadu.">
+<!-- Neveřejná zkušební verze: vyhledávače ji nemají ukazovat. Při zveřejnění tenhle řádek smazat. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#143d27">
+<meta property="og:title" content="Mistr Trávníků">
+<meta property="og:description" content="Vypěstujte si anglický trávník. Týden po týdnu, od března do listopadu.">
+<meta property="og:locale" content="cs_CZ">
+<style>
+html,body{margin:0;height:100%;background:#143d27;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+#canvas{display:block;margin:0;outline:0;touch-action:none}
+#uvod{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box;background:#143d27;color:#fdf8ea;font:600 16px/1.45 "Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;text-align:center;transition:opacity .45s}
+#uvod.hotovo{opacity:0;pointer-events:none}
+#uvod h1{margin:0;font:700 clamp(34px,9vw,60px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.pas{width:min(420px,78vw);height:18px;border-radius:9px;background:#0d2c1b;overflow:hidden}
+#dilek{height:100%;width:4%;border-radius:9px;background:repeating-linear-gradient(115deg,#6fb23a 0 22px,#4c9138 22px 44px);transition:width .25s}
+#zprava{min-height:1.5em;color:#cfe3c4}
+#odkaz{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(13,44,27,.6);font:600 17px/1.4 "Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+#odkaz.videt{display:flex}
+#odkaz div{max-width:380px;width:100%;box-sizing:border-box;background:#fdf8ea;color:#1e3426;border-radius:20px;padding:20px;text-align:center;overflow-wrap:anywhere}
+#odkaz a{display:block;margin:0 0 12px;padding:14px 16px;border-radius:14px;background:#f4b52e;color:#3a2a05;font-weight:800;text-decoration:none}
+#odkaz button{width:100%;min-height:44px;border:0;border-radius:14px;background:#f3e9cf;color:#1e3426;font:inherit}
+#plan{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff}
+#plan iframe{flex:1;width:100%;border:0}
+#plan button{flex:none;margin:10px;min-height:48px;border:0;border-radius:14px;background:#1f5a38;color:#fdf8ea;font:800 17px "Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+#chyba{display:none;max-width:460px;background:#fdf8ea;color:#1e3426;border-radius:14px;padding:16px 20px;text-align:left}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Váš prohlížeč neumí zobrazit hru.</canvas>
+<div id="uvod" role="status">
+<h1>Mistr Trávníků</h1>
+<div class="pas"><div id="dilek"></div></div>
+<div id="zprava">Připravuji zahradu…</div>
+<div id="chyba"></div>
+</div>
+<div id="odkaz" role="dialog" aria-label="Odkaz"><div><a id="odkaz_a" target="_blank" rel="noopener"></a><button id="odkaz_x" type="button">Zpět do hry</button></div></div>
+<script src="index.js"></script>
+<script>
+(function(){
+  const CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":690312,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  const THREADS = false;
+  const uvod = document.getElementById('uvod');
+  const dilek = document.getElementById('dilek');
+  const zprava = document.getElementById('zprava');
+  let hotovo = false;
+  function konec(){ if(hotovo) return; hotovo = true; uvod.classList.add('hotovo'); setTimeout(()=>uvod.remove(), 600); }
+  function chyba(text){
+    const c = document.getElementById('chyba');
+    c.textContent = text; c.style.display = 'block';
+    zprava.textContent = 'Hru se nepodařilo spustit.';
+  }
+  // Hra zavolá tuhle funkci, jakmile je zahrada postavená.
+  window.mtPripraveno = konec;
+
+  // Hlavní soubor hry se stahuje zabalený (asi 10 MB místo 40). Když chybí, použije se nezabalený.
+  const puvodniFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (/index\.wasm(\?|$)/.test(url) && 'DecompressionStream' in window) {
+      return puvodniFetch(url.replace(/index\.wasm/, 'zahrada.bin')).then((r) => {
+        if (!r.ok || !r.body) throw new Error('zabalený soubor chybí');
+        const proud = r.body.pipeThrough(new DecompressionStream('gzip'));
+        return new Response(proud, {status: 200, headers: {'Content-Type': 'application/wasm'}});
+      }).catch(() => puvodniFetch(input, init));
+    }
+    return puvodniFetch(input, init);
+  };
+
+  // Hry na stejném webu sdílejí úložiště prohlížeče. Vlastní název brání tomu, aby si přepsaly uložené hry.
+  if (window.IDBFactory) {
+    const otevritDb = IDBFactory.prototype.open;
+    IDBFactory.prototype.open = function (nazev, verze) {
+      const jmeno = nazev === '/userfs' ? '/userfs-mistr-travniku' : nazev;
+      return verze === undefined ? otevritDb.call(this, jmeno) : otevritDb.call(this, jmeno, verze);
+    };
+  }
+
+  // Odkazy ze hry. Nové okno může prohlížeč zablokovat, pak se ukáže obyčejný odkaz k ťuknutí.
+  const okno = document.getElementById('odkaz');
+  const a = document.getElementById('odkaz_a');
+  const zavrit = () => { okno.classList.remove('videt'); document.getElementById('canvas').focus(); };
+  a.addEventListener('click', () => setTimeout(zavrit, 300));
+  document.getElementById('odkaz_x').addEventListener('click', zavrit);
+  window.mtOdkaz = function (url) {
+    const telefon = url.startsWith('tel:');
+    const vRamu = window.self !== window.top;
+    if (!vRamu) {
+      if (telefon) { window.location.href = url; return; }
+      const nove = window.open(url, '_blank');
+      if (nove) { nove.opener = null; return; }
+    }
+    a.href = url;
+    a.textContent = telefon ? 'Zavolat ' + url.slice(4).replace(/^(\+\d{3})(\d{3})(\d{3})(\d{3})$/, '$1\u00a0$2\u00a0$3\u00a0$4') : 'Otevřít ' + new URL(url).hostname.replace(/^www\./, '');
+    okno.classList.add('videt');
+  };
+
+  // Ve stránce vložené do cizího webu bývá tisk i stahování zakázané. Plán se proto ukáže přes hru.
+  window.mtPlan = function (html) {
+    let cizi = false;
+    try { cizi = window.self !== window.top && !window.top.document; } catch (e) { cizi = true; }
+    if (!cizi) return false;
+    const obal = document.createElement('div');
+    obal.id = 'plan';
+    const ram = document.createElement('iframe');
+    ram.title = 'Roční plán péče o trávník';
+    ram.srcdoc = html.replace('<head>', '<head><base target="_blank">').replace('</style>', '.print{display:none}</style>');
+    const zpet = document.createElement('button');
+    zpet.type = 'button';
+    zpet.textContent = 'Zpět do hry';
+    zpet.addEventListener('click', () => { obal.remove(); document.getElementById('canvas').focus(); });
+    obal.append(ram, zpet);
+    document.body.append(obal);
+    return true;
+  };
+
+  const missing = Engine.getMissingFeatures({threads: THREADS});
+  if (missing.length) {
+    chyba('Tento prohlížeč hru neutáhne. Zkuste prosím aktuální Chrome, Edge, Firefox nebo Safari.');
+    return;
+  }
+  const engine = new Engine(CONFIG);
+  engine.startGame({
+    onProgress(now, total) {
+      if (total > 0) {
+        const p = Math.min(100, Math.round(now / total * 100));
+        dilek.style.width = Math.max(4, p * 0.92) + '%';
+        zprava.textContent = p < 100 ? 'Stahuji zahradu, ' + p + '\u00a0%' : 'Sázím trávník…';
+      }
+    }
+  }).then(() => {
+    dilek.style.width = '100%';
+    setTimeout(konec, 9000);
+  }, (err) => {
+    console.error(err);
+    chyba('Zkuste stránku načíst znovu. Podrobnosti: ' + (err && err.message ? err.message : err));
+  });
+})();
+</script>
+</body>
+</html>
+
